@@ -104,7 +104,7 @@ namespace iText.Pdfocr {
         }
 
         protected internal static String CreateExpectedProducerLine(ConfirmedEventWrapper[] expectedEvents) {
-            IList<ConfirmedEventWrapper> listEvents = JavaUtil.ArraysAsList(expectedEvents);
+            IList<ConfirmedEventWrapper> listEvents = JavaUtil.ArraysAsList<ConfirmedEventWrapper>(expectedEvents);
             return ProducerBuilder.ModifyProducer(listEvents, null);
         }
 

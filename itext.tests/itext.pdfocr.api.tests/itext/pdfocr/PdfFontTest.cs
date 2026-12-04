@@ -58,7 +58,7 @@ namespace iText.Pdfocr {
         [LogMessage(PdfOcrExceptionMessageConstant.CANNOT_CREATE_PDF_DOCUMENT, Count = 1)]
         [NUnit.Framework.Test]
         public virtual void TestInvalidFontWithInvalidDefaultFontFamily() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfOcrException), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<PdfOcrException>(() => {
                 String testName = "testInvalidFontWithInvalidDefaultFontFamily";
                 String path = PdfHelper.GetDefaultImagePath();
                 String pdfPath = PdfHelper.GetTargetDirectory() + testName + ".pdf";

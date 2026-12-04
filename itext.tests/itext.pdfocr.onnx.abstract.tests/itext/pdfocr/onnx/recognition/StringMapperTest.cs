@@ -28,8 +28,8 @@ namespace iText.Pdfocr.Onnx.Recognition {
     public class StringMapperTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void InitWithInvalidArgs() {
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => new StringMapper((String)null));
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => new StringMapper((String[])null));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => new StringMapper((String)null));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => new StringMapper((String[])null));
         }
 
         [NUnit.Framework.Test]
@@ -37,11 +37,11 @@ namespace iText.Pdfocr.Onnx.Recognition {
             //                                             U+1FAE0
             StringMapper mapper = new StringMapper("A\uD83E\uDEE0B");
             NUnit.Framework.Assert.AreEqual(3, mapper.Size());
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => mapper.Map(-1));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => mapper.Map(-1));
             NUnit.Framework.Assert.AreEqual("A", mapper.Map(0));
             NUnit.Framework.Assert.AreEqual("\uD83E\uDEE0", mapper.Map(1));
             NUnit.Framework.Assert.AreEqual("B", mapper.Map(2));
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => mapper.Map(3));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => mapper.Map(3));
             NUnit.Framework.Assert.AreEqual(new StringMapper("A\uD83E\uDEE0B"), mapper);
             NUnit.Framework.Assert.AreNotEqual(new StringMapper("AB"), mapper);
         }
@@ -52,11 +52,11 @@ namespace iText.Pdfocr.Onnx.Recognition {
             String[] backingArray = new String[] { "AB", "\uD83C\uDDE9\uD83C\uDDEA", "CD" };
             StringMapper mapper = new StringMapper(backingArray);
             NUnit.Framework.Assert.AreEqual(3, mapper.Size());
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => mapper.Map(-1));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => mapper.Map(-1));
             NUnit.Framework.Assert.AreEqual("AB", mapper.Map(0));
             NUnit.Framework.Assert.AreEqual("\uD83C\uDDE9\uD83C\uDDEA", mapper.Map(1));
             NUnit.Framework.Assert.AreEqual("CD", mapper.Map(2));
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => mapper.Map(3));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => mapper.Map(3));
             NUnit.Framework.Assert.AreEqual(new StringMapper(backingArray).GetHashCode(), mapper.GetHashCode());
             NUnit.Framework.Assert.AreEqual(new StringMapper(backingArray), mapper);
             NUnit.Framework.Assert.AreNotEqual(new StringMapper("ABCD"), mapper);

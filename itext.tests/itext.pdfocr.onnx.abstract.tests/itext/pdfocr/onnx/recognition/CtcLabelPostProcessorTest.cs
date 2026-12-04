@@ -29,7 +29,7 @@ namespace iText.Pdfocr.Onnx.Recognition {
     public class CtcLabelPostProcessorTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void InitWithInvalidLabelMapper() {
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => new CtcLabelPostProcessor(null));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => new CtcLabelPostProcessor(null));
         }
 
         [NUnit.Framework.Test]

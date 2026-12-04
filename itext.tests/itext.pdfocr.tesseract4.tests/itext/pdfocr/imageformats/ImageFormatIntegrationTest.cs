@@ -229,8 +229,8 @@ namespace iText.Pdfocr.Imageformats {
         [NUnit.Framework.Test]
         public virtual void TestInputWrongFormat() {
             FileInfo file = new FileInfo(TEST_IMAGES_DIRECTORY + "wierdwords.gif");
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfOcrTesseract4Exception), () => GetTextFromPdf
-                (tesseractReader, file));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfOcrTesseract4Exception>(() => GetTextFromPdf(tesseractReader
+                , file));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrTesseract4ExceptionMessageConstant.INCORRECT_INPUT_IMAGE_FORMAT
                 , "wierdwords.gif"), exception.Message);
         }

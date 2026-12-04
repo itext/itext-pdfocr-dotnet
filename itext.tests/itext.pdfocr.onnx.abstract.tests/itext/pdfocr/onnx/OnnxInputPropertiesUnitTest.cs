@@ -30,18 +30,18 @@ namespace iText.Pdfocr.Onnx {
     public class OnnxInputPropertiesUnitTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void InitWithInvalidImageResizeOptions() {
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => new OnnxInputProperties(null));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => new OnnxInputProperties(null));
         }
 
         [NUnit.Framework.Test]
         public virtual void InitWithInvalidMean() {
             ImageResizeOptions resizeOptions = new ImageResizeOptions(ImageChannelConfiguration.RGB, 800, 600);
             // null
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => new OnnxInputProperties(resizeOptions, 
-                null, new float[] { 1F, 2F, 3F }));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => new OnnxInputProperties(resizeOptions, null, new 
+                float[] { 1F, 2F, 3F }));
             // invalid size
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new OnnxInputProperties(resizeOptions
-                , new float[] { 0.3F, 0.4F, 0.5F, 0.6F }, new float[] { 1F, 2F, 3F }));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => new OnnxInputProperties(resizeOptions, 
+                new float[] { 0.3F, 0.4F, 0.5F, 0.6F }, new float[] { 1F, 2F, 3F }));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_MEAN_CHANNEL_COUNT
                 , resizeOptions.GetChannelConfiguration().GetChannelCount()), e.Message);
         }
@@ -50,11 +50,11 @@ namespace iText.Pdfocr.Onnx {
         public virtual void InitWithInvalidStd() {
             ImageResizeOptions resizeOptions = new ImageResizeOptions(ImageChannelConfiguration.RGB, 800, 600);
             // null
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => new OnnxInputProperties(resizeOptions, 
-                new float[] { 0.3F, 0.4F, 0.5F }, null));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => new OnnxInputProperties(resizeOptions, new float
+                [] { 0.3F, 0.4F, 0.5F }, null));
             // invalid size
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new OnnxInputProperties(resizeOptions
-                , new float[] { 0.3F, 0.4F, 0.5F }, new float[] { 1F, 2F }));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => new OnnxInputProperties(resizeOptions, 
+                new float[] { 0.3F, 0.4F, 0.5F }, new float[] { 1F, 2F }));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_STD_CHANNEL_COUNT
                 , resizeOptions.GetChannelConfiguration().GetChannelCount()), e.Message);
         }
@@ -62,8 +62,8 @@ namespace iText.Pdfocr.Onnx {
         [NUnit.Framework.Test]
         public virtual void InitWithInvalidBatchSize() {
             ImageResizeOptions resizeOptions = new ImageResizeOptions(ImageChannelConfiguration.RGB, 800, 600);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new OnnxInputProperties(resizeOptions
-                , 0));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => new OnnxInputProperties(resizeOptions, 
+                0));
             NUnit.Framework.Assert.AreEqual(PdfOcrOnnxExceptionMessageConstant.BATCH_SIZE_SHOULD_BE_POSITIVE, e.Message
                 );
         }
@@ -90,11 +90,11 @@ namespace iText.Pdfocr.Onnx {
             long[] expectedShape = new long[] { batchSize, resizeOptions.GetChannelConfiguration().GetChannelCount(), 
                 resizeOptions.GetMinHeight(), resizeOptions.GetMinWidth() };
             NUnit.Framework.Assert.AreEqual(expectedShape, props.GetShape());
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => props.GetShape(-1));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => props.GetShape(-1));
             for (int i = 0; i < 4; ++i) {
                 NUnit.Framework.Assert.AreEqual(expectedShape[i], props.GetShape(i));
             }
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => props.GetShape(4));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => props.GetShape(4));
             NUnit.Framework.Assert.AreEqual(batchSize, props.GetBatchSize());
             NUnit.Framework.Assert.AreEqual(resizeOptions.GetChannelConfiguration().GetChannelCount(), props.GetChannelCount
                 ());

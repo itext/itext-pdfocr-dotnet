@@ -37,7 +37,7 @@ namespace iText.Pdfocr.Tesseract4 {
         [LogMessage(PdfOcrTesseract4ExceptionMessageConstant.PATH_TO_TESS_DATA_IS_NOT_SET)]
         [NUnit.Framework.Test]
         public virtual void TestDefaultTessDataPathValidationForLib() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfOcrTesseract4Exception), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<PdfOcrTesseract4Exception>(() => {
                 String path = TEST_IMAGES_DIRECTORY + "numbers_01.jpg";
                 FileInfo imgFile = new FileInfo(path);
                 Tesseract4LibOcrEngine engine = new Tesseract4LibOcrEngine(new Tesseract4OcrEngineProperties());
@@ -51,7 +51,7 @@ namespace iText.Pdfocr.Tesseract4 {
         [LogMessage(PdfOcrTesseract4ExceptionMessageConstant.PATH_TO_TESS_DATA_IS_NOT_SET)]
         [NUnit.Framework.Test]
         public virtual void TestDefaultTessDataPathValidationForExecutable() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfOcrTesseract4Exception), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<PdfOcrTesseract4Exception>(() => {
                 String path = TEST_IMAGES_DIRECTORY + "numbers_01.jpg";
                 FileInfo imgFile = new FileInfo(path);
                 Tesseract4ExecutableOcrEngine engine = new Tesseract4ExecutableOcrEngine(new Tesseract4OcrEngineProperties
@@ -66,7 +66,7 @@ namespace iText.Pdfocr.Tesseract4 {
         [LogMessage(Tesseract4LogMessageConstant.CANNOT_READ_INPUT_IMAGE)]
         [NUnit.Framework.Test]
         public virtual void TestDoTesseractOcrForIncorrectImageForExecutable() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfOcrInputException), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<PdfOcrInputException>(() => {
                 String path = TEST_IMAGES_DIRECTORY + "numbers_01";
                 FileInfo imgFile = new FileInfo(path);
                 Tesseract4ExecutableOcrEngine engine = new Tesseract4ExecutableOcrEngine(new Tesseract4OcrEngineProperties
@@ -83,7 +83,7 @@ namespace iText.Pdfocr.Tesseract4 {
         [LogMessage(Tesseract4LogMessageConstant.TESSERACT_FAILED)]
         [NUnit.Framework.Test]
         public virtual void TestOcrResultForSinglePageForNullImage() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfOcrTesseract4Exception), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<PdfOcrTesseract4Exception>(() => {
                 Tesseract4LibOcrEngine tesseract4LibOcrEngine = GetTesseract4LibOcrEngine();
                 tesseract4LibOcrEngine.SetTesseract4OcrEngineProperties(new Tesseract4OcrEngineProperties().SetPathToTessData
                     (GetTessDataDirectory()));
@@ -127,14 +127,14 @@ namespace iText.Pdfocr.Tesseract4 {
 
         [NUnit.Framework.Test]
         public virtual void TestTaggingNotSupportedForTesseract4ExecutableOcrEngine() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfOcrException), () => new OcrPdfCreator(new Tesseract4ExecutableOcrEngine
+            Exception e = NUnit.Framework.Assert.Catch<PdfOcrException>(() => new OcrPdfCreator(new Tesseract4ExecutableOcrEngine
                 (new Tesseract4OcrEngineProperties()), new OcrPdfCreatorProperties().SetTagged(true)));
             NUnit.Framework.Assert.AreEqual(PdfOcrExceptionMessageConstant.TAGGING_IS_NOT_SUPPORTED, e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void TestTaggingNotSupportedForTesseract4LibOcrEngine() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfOcrException), () => new OcrPdfCreator(new Tesseract4LibOcrEngine
+            Exception e = NUnit.Framework.Assert.Catch<PdfOcrException>(() => new OcrPdfCreator(new Tesseract4LibOcrEngine
                 (new Tesseract4OcrEngineProperties()), new OcrPdfCreatorProperties().SetTagged(true)));
             NUnit.Framework.Assert.AreEqual(PdfOcrExceptionMessageConstant.TAGGING_IS_NOT_SUPPORTED, e.Message);
         }

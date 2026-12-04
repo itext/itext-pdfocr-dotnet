@@ -68,8 +68,7 @@ namespace iText.Pdfocr.Actions {
             IList<FileInfo> images = JavaCollectionsUtil.SingletonList(imgFile);
             FileInfo outPdfFile = new FileInfo(destinationFolder + "ocrPdfCreatorCreatePdfFileNoImage.pdf");
             OcrPdfCreator ocrPdfCreator = new OcrPdfCreator(tesseractReader);
-            NUnit.Framework.Assert.Catch(typeof(PdfOcrException), () => ocrPdfCreator.CreatePdfFile(images, outPdfFile
-                ));
+            NUnit.Framework.Assert.Catch<PdfOcrException>(() => ocrPdfCreator.CreatePdfFile(images, outPdfFile));
             // check ocr events
             NUnit.Framework.Assert.AreEqual(0, eventsHandler.GetEvents().Count);
         }
@@ -80,8 +79,7 @@ namespace iText.Pdfocr.Actions {
             IList<FileInfo> images = JavaCollectionsUtil.SingletonList(imgFile);
             FileInfo outPdfFile = new FileInfo("no/no_file");
             OcrPdfCreator ocrPdfCreator = new OcrPdfCreator(tesseractReader);
-            NUnit.Framework.Assert.Catch(typeof(System.IO.IOException), () => ocrPdfCreator.CreatePdfFile(images, outPdfFile
-                ));
+            NUnit.Framework.Assert.Catch<System.IO.IOException>(() => ocrPdfCreator.CreatePdfFile(images, outPdfFile));
             NUnit.Framework.Assert.AreEqual(0, eventsHandler.GetEvents().Count);
         }
 
@@ -90,8 +88,7 @@ namespace iText.Pdfocr.Actions {
             FileInfo imgFile = new FileInfo(TEST_IMAGES_DIRECTORY + "numbers_01.jpg");
             IList<FileInfo> images = JavaCollectionsUtil.SingletonList(imgFile);
             OcrPdfCreator ocrPdfCreator = new OcrPdfCreator(tesseractReader);
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => ocrPdfCreator.CreatePdfFile(images, null
-                ));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => ocrPdfCreator.CreatePdfFile(images, null));
             NUnit.Framework.Assert.AreEqual(0, eventsHandler.GetEvents().Count);
         }
 
@@ -161,8 +158,7 @@ namespace iText.Pdfocr.Actions {
             FileInfo outPdfFile = new FileInfo(destinationFolder + "ocrPdfCreatorCreatePdfNoImage.pdf");
             PdfWriter pdfWriter = new PdfWriter(outPdfFile);
             OcrPdfCreator ocrPdfCreator = new OcrPdfCreator(tesseractReader);
-            NUnit.Framework.Assert.Catch(typeof(PdfOcrInputException), () => ocrPdfCreator.CreatePdf(images, pdfWriter
-                ));
+            NUnit.Framework.Assert.Catch<PdfOcrInputException>(() => ocrPdfCreator.CreatePdf(images, pdfWriter));
             pdfWriter.Dispose();
             NUnit.Framework.Assert.AreEqual(0, eventsHandler.GetEvents().Count);
         }
@@ -172,7 +168,7 @@ namespace iText.Pdfocr.Actions {
             FileInfo imgFile = new FileInfo(TEST_IMAGES_DIRECTORY + "numbers_01.jpg");
             IList<FileInfo> images = JavaCollectionsUtil.SingletonList(imgFile);
             OcrPdfCreator ocrPdfCreator = new OcrPdfCreator(tesseractReader);
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => ocrPdfCreator.CreatePdf(images, null));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => ocrPdfCreator.CreatePdf(images, null));
             NUnit.Framework.Assert.AreEqual(1, eventsHandler.GetEvents().Count);
             ValidateUsageEvent(eventsHandler.GetEvents()[0], EventConfirmationType.ON_CLOSE);
         }
@@ -232,7 +228,7 @@ namespace iText.Pdfocr.Actions {
         [LogMessage(Tesseract4LogMessageConstant.CANNOT_READ_INPUT_IMAGE)]
         public virtual void DoImageOcrNoImageTest() {
             FileInfo imgFile = new FileInfo("uncknown");
-            NUnit.Framework.Assert.Catch(typeof(PdfOcrException), () => tesseractReader.DoImageOcr(imgFile));
+            NUnit.Framework.Assert.Catch<PdfOcrException>(() => tesseractReader.DoImageOcr(imgFile));
             NUnit.Framework.Assert.AreEqual(0, eventsHandler.GetEvents().Count);
         }
 
@@ -284,8 +280,7 @@ namespace iText.Pdfocr.Actions {
             FileInfo imgFile = new FileInfo("no_image");
             IList<FileInfo> images = JavaUtil.ArraysAsList(imgFile, imgFile);
             FileInfo outPdfFile = new FileInfo(destinationFolder + "createTxtFileNoImage.pdf");
-            NUnit.Framework.Assert.Catch(typeof(PdfOcrException), () => tesseractReader.CreateTxtFile(images, outPdfFile
-                ));
+            NUnit.Framework.Assert.Catch<PdfOcrException>(() => tesseractReader.CreateTxtFile(images, outPdfFile));
             // only one usage event is expected and it is not confirmed (no confirm event
             NUnit.Framework.Assert.AreEqual(1, eventsHandler.GetEvents().Count);
             ValidateUsageEvent(eventsHandler.GetEvents()[0], EventConfirmationType.ON_DEMAND);
@@ -296,8 +291,8 @@ namespace iText.Pdfocr.Actions {
             FileInfo imgFile = new FileInfo(TEST_IMAGES_DIRECTORY + "numbers_01.jpg");
             IList<FileInfo> images = JavaUtil.ArraysAsList(imgFile, imgFile);
             FileInfo outPdfFile = new FileInfo("nopath/nofile");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfOcrException), () => tesseractReader.CreateTxtFile(images
-                , outPdfFile));
+            Exception e = NUnit.Framework.Assert.Catch<PdfOcrException>(() => tesseractReader.CreateTxtFile(images, outPdfFile
+                ));
             NUnit.Framework.Assert.IsTrue(e.Message.Contains(PdfOcrExceptionMessageConstant.CANNOT_WRITE_TO_FILE.JSubstring
                 (0, 20)));
             NUnit.Framework.Assert.IsTrue(e.Message.Contains("nopath"));
@@ -313,8 +308,7 @@ namespace iText.Pdfocr.Actions {
         public virtual void CreateTxtFileNullOutFileTest() {
             FileInfo imgFile = new FileInfo(TEST_IMAGES_DIRECTORY + "numbers_01.jpg");
             IList<FileInfo> images = JavaUtil.ArraysAsList(imgFile, imgFile);
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => tesseractReader.CreateTxtFile(images, null
-                ));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => tesseractReader.CreateTxtFile(images, null));
             NUnit.Framework.Assert.AreEqual(3, eventsHandler.GetEvents().Count);
             IEvent usageEvent = eventsHandler.GetEvents()[0];
             ValidateUsageEvent(usageEvent, EventConfirmationType.ON_DEMAND);

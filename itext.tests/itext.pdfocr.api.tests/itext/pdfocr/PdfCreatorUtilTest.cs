@@ -71,14 +71,14 @@ namespace iText.Pdfocr {
         [NUnit.Framework.Test]
         [LogMessage(PdfOcrLogMessageConstant.CANNOT_READ_INPUT_IMAGE)]
         public virtual void GetImageDataFromNotExistingImageTest() {
-            NUnit.Framework.Assert.Catch(typeof(PdfOcrInputException), () => PdfCreatorUtil.GetImageData(new FileInfo(
-                "no such path"), null));
+            NUnit.Framework.Assert.Catch<PdfOcrInputException>(() => PdfCreatorUtil.GetImageData(new FileInfo("no such path"
+                ), null));
         }
 
         [NUnit.Framework.Test]
         [LogMessage(PdfOcrLogMessageConstant.CANNOT_READ_INPUT_IMAGE)]
         public virtual void GetImageDataFromInvalidImageTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfOcrInputException), () => PdfCreatorUtil.GetImageData
+            Exception exception = NUnit.Framework.Assert.Catch<PdfOcrInputException>(() => PdfCreatorUtil.GetImageData
                 (new FileInfo(PdfHelper.GetImagesTestDirectory() + "corrupted.jpg"), null));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrExceptionMessageConstant.CANNOT_READ_INPUT_IMAGE
                 ), exception.Message);

@@ -36,8 +36,8 @@ namespace iText.Pdfocr {
         [NUnit.Framework.Test]
         public virtual void CorruptedImageTest() {
             FileInfo file = new FileInfo(PdfHelper.GetImagesTestDirectory() + "corrupted.jpg");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfOcrInputException), () => PdfHelper.GetTextFromPdf(file
-                , "testCorruptedImage"));
+            Exception e = NUnit.Framework.Assert.Catch<PdfOcrInputException>(() => PdfHelper.GetTextFromPdf(file, "testCorruptedImage"
+                ));
             NUnit.Framework.Assert.AreEqual(PdfOcrExceptionMessageConstant.CANNOT_READ_INPUT_IMAGE, e.Message);
         }
 
@@ -45,8 +45,8 @@ namespace iText.Pdfocr {
         [NUnit.Framework.Test]
         public virtual void CorruptedImageWithoutExtensionTest() {
             FileInfo file = new FileInfo(PdfHelper.GetImagesTestDirectory() + "corrupted");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfOcrInputException), () => PdfHelper.GetTextFromPdf(file
-                , "testCorruptedImageWithoutExtension"));
+            Exception e = NUnit.Framework.Assert.Catch<PdfOcrInputException>(() => PdfHelper.GetTextFromPdf(file, "testCorruptedImageWithoutExtension"
+                ));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrExceptionMessageConstant.CANNOT_READ_INPUT_IMAGE_PARAMS
                 , file.FullName), e.Message);
         }
@@ -55,8 +55,8 @@ namespace iText.Pdfocr {
         [NUnit.Framework.Test]
         public virtual void InvalidPathWithDotTest() {
             FileInfo file = new FileInfo("test.Name");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfOcrInputException), () => PdfHelper.GetTextFromPdf(file
-                , "testInvalidPathWithDot"));
+            Exception e = NUnit.Framework.Assert.Catch<PdfOcrInputException>(() => PdfHelper.GetTextFromPdf(file, "testInvalidPathWithDot"
+                ));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrExceptionMessageConstant.CANNOT_READ_INPUT_IMAGE_PARAMS
                 , file.FullName), e.Message);
         }

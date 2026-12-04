@@ -49,8 +49,8 @@ namespace iText.Pdfocr.Onnx {
                 PaddingStrategy.SYMMETRIC_BLACK);
             float[] mean = new float[] { 0.798F, 0.785F, 0.772F };
             float[] std = new float[] { 0.264F, 0.2749F, 0.287F };
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => BufferedImageUtil.ToBchwInput(
-                new List<IronSoftware.Drawing.AnyBitmap>(), new OnnxInputProperties(imageResizeOptions, mean, std)));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => BufferedImageUtil.ToBchwInput(new List
+                <IronSoftware.Drawing.AnyBitmap>(), new OnnxInputProperties(imageResizeOptions, mean, std)));
             NUnit.Framework.Assert.AreEqual(PdfOcrOnnxExceptionMessageConstant.SHOULD_BE_AT_LEAST_ONE_IMAGE, e.Message
                 );
         }
@@ -62,32 +62,31 @@ namespace iText.Pdfocr.Onnx {
             float[] mean = new float[] { 0.798F, 0.785F, 0.772F };
             float[] std = new float[] { 0.264F, 0.2749F, 0.287F };
             MemoryStream stream = ByteArrayStreamUtil.CreateByteArrayInputStream(FileUtil.GetInputStreamForFile(TIFF));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => BufferedImageUtil.ToBchwInput(
-                OnnxOcrEngine.GetImages(stream), new OnnxInputProperties(imageResizeOptions, mean, std)));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => BufferedImageUtil.ToBchwInput(OnnxOcrEngine
+                .GetImages(stream), new OnnxInputProperties(imageResizeOptions, mean, std)));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.TOO_MANY_IMAGES
                 , 2, 1), e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void InvalidOrientationTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => new DefaultOrientationMapper
-                ().Map(4));
+            Exception e = NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => new DefaultOrientationMapper().
+                Map(4));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.INDEX_OUT_OF_BOUNDS
                 , 4), e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void InvalidModelPathTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfOcrException), () => OnnxDetectionPredictor.Fast("invalid"
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<PdfOcrException>(() => OnnxDetectionPredictor.Fast("invalid"));
             NUnit.Framework.Assert.AreEqual(PdfOcrOnnxExceptionMessageConstant.FAILED_TO_INIT_ONNX_RUNTIME_SESSION, e.
                 Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void InvalidModelTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfOcrException), () => OnnxRecognitionPredictor.CrnnVgg16
-                (FAST));
+            Exception e = NUnit.Framework.Assert.Catch<PdfOcrException>(() => OnnxRecognitionPredictor.CrnnVgg16(FAST)
+                );
             NUnit.Framework.Assert.AreEqual(PdfOcrOnnxExceptionMessageConstant.MODEL_DID_NOT_PASS_VALIDATION, e.Message
                 );
         }

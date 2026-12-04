@@ -29,39 +29,32 @@ namespace iText.Pdfocr.Onnx.Recognition {
     public class OnnxRecognitionPredictorUnitTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void NullModelPathTest() {
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => OnnxRecognitionPredictor.CrnnVgg16(null
-                ));
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => OnnxRecognitionPredictor.CrnnVgg16(null
-                , null));
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => OnnxRecognitionPredictor.CrnnMobileNetV3
-                (null));
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => OnnxRecognitionPredictor.CrnnMobileNetV3
-                (null, null));
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => OnnxRecognitionPredictor.Master(null));
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => OnnxRecognitionPredictor.Master(null, null
-                ));
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => OnnxRecognitionPredictor.ParSeq(null));
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => OnnxRecognitionPredictor.ParSeq(null, null
-                ));
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => OnnxRecognitionPredictor.ParSeq(null, Vocabulary
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => OnnxRecognitionPredictor.CrnnVgg16(null));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => OnnxRecognitionPredictor.CrnnVgg16(null, null));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => OnnxRecognitionPredictor.CrnnMobileNetV3(null));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => OnnxRecognitionPredictor.CrnnMobileNetV3(null, 
+                null));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => OnnxRecognitionPredictor.Master(null));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => OnnxRecognitionPredictor.Master(null, null));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => OnnxRecognitionPredictor.ParSeq(null));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => OnnxRecognitionPredictor.ParSeq(null, null));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => OnnxRecognitionPredictor.ParSeq(null, Vocabulary
                 .LATIN_EXTENDED, 0));
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => OnnxRecognitionPredictor.ParSeq(null, Vocabulary
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => OnnxRecognitionPredictor.ParSeq(null, Vocabulary
                 .LATIN_EXTENDED, 0, null));
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => OnnxRecognitionPredictor.Sar(null));
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => OnnxRecognitionPredictor.Sar(null, null
-                ));
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => OnnxRecognitionPredictor.ViTstr(null));
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => OnnxRecognitionPredictor.ViTstr(null, null
-                ));
-            NUnit.Framework.Assert.Catch(typeof(Exception), () => OnnxRecognitionPredictor.PaddleOcr(null));
-            NUnit.Framework.Assert.Catch(typeof(Exception), () => OnnxRecognitionPredictor.PaddleOcr(null, new DefaultOrtSessionOptionsCreator
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => OnnxRecognitionPredictor.Sar(null));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => OnnxRecognitionPredictor.Sar(null, null));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => OnnxRecognitionPredictor.ViTstr(null));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => OnnxRecognitionPredictor.ViTstr(null, null));
+            NUnit.Framework.Assert.Catch<Exception>(() => OnnxRecognitionPredictor.PaddleOcr(null));
+            NUnit.Framework.Assert.Catch<Exception>(() => OnnxRecognitionPredictor.PaddleOcr(null, new DefaultOrtSessionOptionsCreator
                 ()));
-            NUnit.Framework.Assert.Catch(typeof(Exception), () => OnnxRecognitionPredictor.PaddleOcr(null, ""));
-            NUnit.Framework.Assert.Catch(typeof(Exception), () => OnnxRecognitionPredictor.PaddleOcr(null, "", null));
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => OnnxRecognitionPredictor.EasyOcr(null, 
-                EasyOcrMapper.LATIN_G2));
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => OnnxRecognitionPredictor.EasyOcr(null, 
-                EasyOcrMapper.LATIN_G2, null));
+            NUnit.Framework.Assert.Catch<Exception>(() => OnnxRecognitionPredictor.PaddleOcr(null, ""));
+            NUnit.Framework.Assert.Catch<Exception>(() => OnnxRecognitionPredictor.PaddleOcr(null, "", null));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => OnnxRecognitionPredictor.EasyOcr(null, EasyOcrMapper
+                .LATIN_G2));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => OnnxRecognitionPredictor.EasyOcr(null, EasyOcrMapper
+                .LATIN_G2, null));
         }
     }
 }

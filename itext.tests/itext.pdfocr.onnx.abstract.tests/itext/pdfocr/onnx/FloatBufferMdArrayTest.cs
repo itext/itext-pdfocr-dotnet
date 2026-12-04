@@ -28,8 +28,8 @@ namespace iText.Pdfocr.Onnx {
     public class FloatBufferMdArrayTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void ElementCountTest() {
-            NUnit.Framework.Assert.Catch(typeof(Exception), () => FloatBufferMdArray.ElementCount(new long[] { 0, -1, 
-                2, 3, 4, 5, 6, 7, 8, 9 }));
+            NUnit.Framework.Assert.Catch<Exception>(() => FloatBufferMdArray.ElementCount(new long[] { 0, -1, 2, 3, 4, 
+                5, 6, 7, 8, 9 }));
         }
     }
 }

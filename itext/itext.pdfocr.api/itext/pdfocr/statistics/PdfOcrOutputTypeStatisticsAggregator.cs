@@ -70,7 +70,7 @@ namespace iText.Pdfocr.Statistics {
             }
             lock (Lock) {
                 long? documentsOfThisRange = numberOfUsagesPerType.Get(fileTypeKey);
-                long? currentValue = documentsOfThisRange == null ? 1L : (documentsOfThisRange + 1L);
+                long? currentValue = documentsOfThisRange == null ? 1L : ((long)documentsOfThisRange + 1L);
                 numberOfUsagesPerType.Put(fileTypeKey, currentValue);
             }
         }

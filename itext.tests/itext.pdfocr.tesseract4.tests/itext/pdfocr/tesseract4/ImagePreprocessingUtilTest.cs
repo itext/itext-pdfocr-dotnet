@@ -37,8 +37,8 @@ namespace iText.Pdfocr.Tesseract4 {
         public virtual void TestReadingInvalidImagePath() {
             String path = TEST_IMAGES_DIRECTORY + "numbers_02";
             FileInfo imgFile = new FileInfo(path);
-            NUnit.Framework.Assert.Catch(typeof(PdfOcrException), () => ImagePreprocessingUtil.PreprocessImage(imgFile
-                , 1, new ImagePreprocessingOptions()));
+            NUnit.Framework.Assert.Catch<PdfOcrException>(() => ImagePreprocessingUtil.PreprocessImage(imgFile, 1, new 
+                ImagePreprocessingOptions()));
         }
 
         [NUnit.Framework.Test]

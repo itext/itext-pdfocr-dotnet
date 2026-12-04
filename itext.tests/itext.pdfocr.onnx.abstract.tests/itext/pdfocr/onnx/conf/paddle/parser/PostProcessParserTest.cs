@@ -50,7 +50,7 @@ namespace iText.Pdfocr.Onnx.Conf.Paddle.Parser {
 
         [NUnit.Framework.Test]
         public virtual void ParseInvalidRootTest() {
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => PostProcessParser.Parse("invalid_type"
+            Exception ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => PostProcessParser.Parse("invalid_type"
                 , "PostProcess"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "PostProcess"), ex.Message);
@@ -60,8 +60,8 @@ namespace iText.Pdfocr.Onnx.Conf.Paddle.Parser {
         public virtual void ParseInvalidNameTest() {
             IDictionary<Object, Object> mapping = new Dictionary<Object, Object>();
             mapping.Put("name", "something unsupported");
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => PostProcessParser.Parse(mapping
-                , "PostProcess"));
+            Exception ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => PostProcessParser.Parse(mapping, 
+                "PostProcess"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "PostProcess.name"), ex.Message);
         }

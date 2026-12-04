@@ -741,7 +741,7 @@ namespace iText.Pdfocr.Onnx.Detection {
             for (int i = 0; i < ops.Length; ++i) {
                 TransformOp op = ops[i];
                 if (cls.IsInstanceOfType(op)) {
-                    return (T)op;
+                    return (T)(object)op;
                 }
             }
             throw PaddleOcrInitException.PreProcessorOperationMissing(name);

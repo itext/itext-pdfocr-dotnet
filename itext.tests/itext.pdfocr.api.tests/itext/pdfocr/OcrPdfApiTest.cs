@@ -51,7 +51,7 @@ namespace iText.Pdfocr {
         [NUnit.Framework.Test]
         public virtual void NotExtractableImageTest() {
             // Take something else for the test when we start supporting it
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => MakeSearchable("deviceN8bit5Channels"
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => MakeSearchable("deviceN8bit5Channels"
                 ));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.COLOR_SPACE_IS_NOT_SUPPORTED
                 , "/DeviceN"), e.Message);
@@ -59,8 +59,7 @@ namespace iText.Pdfocr {
 
         [NUnit.Framework.Test]
         public virtual void NotExistingFileTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfOcrException), () => MakeSearchable("notExistingFile"
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<PdfOcrException>(() => MakeSearchable("notExistingFile"));
             NUnit.Framework.Assert.AreEqual(PdfOcrExceptionMessageConstant.IO_EXCEPTION_OCCURRED, e.Message);
         }
 
@@ -103,8 +102,7 @@ namespace iText.Pdfocr {
         [NUnit.Framework.Test]
         public virtual void NoReaderTest() {
             PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new MemoryStream()));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfOcrException), () => MakeSearchable("noReader", pdfDoc
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<PdfOcrException>(() => MakeSearchable("noReader", pdfDoc));
             NUnit.Framework.Assert.AreEqual(PdfOcrExceptionMessageConstant.PDF_DOCUMENT_MUST_BE_OPENED_IN_STAMPING_MODE
                 , e.Message);
         }
@@ -112,21 +110,20 @@ namespace iText.Pdfocr {
         [NUnit.Framework.Test]
         public virtual void NoWriterTest() {
             PdfDocument pdfDoc = new PdfDocument(new PdfReader(PdfHelper.GetPdfsTestDirectory() + "randomImage.pdf"));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfOcrException), () => MakeSearchable("noWriter", pdfDoc
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<PdfOcrException>(() => MakeSearchable("noWriter", pdfDoc));
             NUnit.Framework.Assert.AreEqual(PdfOcrExceptionMessageConstant.PDF_DOCUMENT_MUST_BE_OPENED_IN_STAMPING_MODE
                 , e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void TaggedPdfTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfOcrException), () => MakeSearchable("pdfUA"));
+            Exception e = NUnit.Framework.Assert.Catch<PdfOcrException>(() => MakeSearchable("pdfUA"));
             NUnit.Framework.Assert.AreEqual(PdfOcrExceptionMessageConstant.TAGGED_PDF_IS_NOT_SUPPORTED, e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void PdfA3bTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfOcrException), () => MakeSearchable("pdfA3b"));
+            Exception e = NUnit.Framework.Assert.Catch<PdfOcrException>(() => MakeSearchable("pdfA3b"));
             NUnit.Framework.Assert.AreEqual(PdfOcrExceptionMessageConstant.PDFA_IS_NOT_SUPPORTED, e.Message);
         }
 
@@ -159,8 +156,8 @@ namespace iText.Pdfocr {
             String path = PdfHelper.GetPdfsTestDirectory() + "randomImage.pdf";
             String resultPdfPath = DESTINATION_FOLDER + "logOnInputImageException.pdf";
             OcrPdfCreator ocrPdfCreator = new OcrPdfCreator(new OcrPdfApiTest.ErrorOcrEngine());
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfOcrInputException), () => ocrPdfCreator.MakePdfSearchable
-                (new FileInfo(path), new FileInfo(resultPdfPath)));
+            Exception e = NUnit.Framework.Assert.Catch<PdfOcrInputException>(() => ocrPdfCreator.MakePdfSearchable(new 
+                FileInfo(path), new FileInfo(resultPdfPath)));
             NUnit.Framework.Assert.AreEqual("Custom message", e.Message);
             NUnit.Framework.Assert.IsTrue(e is PdfOcrInputException);
         }

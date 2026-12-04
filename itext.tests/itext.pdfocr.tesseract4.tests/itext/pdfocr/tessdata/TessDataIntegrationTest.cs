@@ -78,7 +78,8 @@ namespace iText.Pdfocr.Tessdata {
                 tesseractReader.SetTesseract4OcrEngineProperties(tesseractReader.GetTesseract4OcrEngineProperties().SetPreprocessingImages
                     (false));
             }
-            String real = GetTextFromPdf(tesseractReader, file, JavaUtil.ArraysAsList("ell"), NOTO_SANS_FONT_PATH);
+            String real = GetTextFromPdf(tesseractReader, file, JavaUtil.ArraysAsList<String>("ell"), NOTO_SANS_FONT_PATH
+                );
             // correct result with specified greek language
             NUnit.Framework.Assert.IsTrue(real.Contains(expected));
         }
@@ -89,8 +90,8 @@ namespace iText.Pdfocr.Tessdata {
             FileInfo file = new FileInfo(imgPath);
             String expected = "日 本 語\n文法";
             // correct result with specified japanese language
-            NUnit.Framework.Assert.AreEqual(expected, GetTextFromPdf(tesseractReader, file, JavaUtil.ArraysAsList("jpn"
-                ), KOSUGI_FONT_PATH));
+            NUnit.Framework.Assert.AreEqual(expected, GetTextFromPdf(tesseractReader, file, JavaUtil.ArraysAsList<String
+                >("jpn"), KOSUGI_FONT_PATH));
         }
 
         [NUnit.Framework.Test]
@@ -117,7 +118,7 @@ namespace iText.Pdfocr.Tessdata {
             String expectedText1 = "¿Y SI ENSAYARA COMO ACTUAR?";
             String expectedText2 = "¿Y SI ENSAYARA ACTUAR?";
             String resultPdfPath = GetTargetDirectory() + filename + "_" + testName + "_" + testFileTypeName + ".pdf";
-            IList<String> languages = JavaUtil.ArraysAsList("spa", "spa_old");
+            IList<String> languages = JavaUtil.ArraysAsList<String>("spa", "spa_old");
             Tesseract4OcrEngineProperties properties = tesseractReader.GetTesseract4OcrEngineProperties();
             if (isExecutableReaderType) {
                 properties.SetPreprocessingImages(false);
@@ -254,7 +255,7 @@ namespace iText.Pdfocr.Tessdata {
             String imgPath = TEST_IMAGES_DIRECTORY + "arabic_01.jpg";
             FileInfo file = new FileInfo(imgPath);
             String expected = "الحية. والضحك؛ والحب\nlive, laugh, love";
-            String result = GetTextFromPdf(tesseractReader, file, JavaUtil.ArraysAsList("ara", "eng"), CAIRO_FONT_PATH
+            String result = GetTextFromPdf(tesseractReader, file, JavaUtil.ArraysAsList<String>("ara", "eng"), CAIRO_FONT_PATH
                 );
             // correct result with specified arabic+english languages
             NUnit.Framework.Assert.AreEqual(expected, iText.Commons.Utils.StringUtil.ReplaceAll(result, "[?]", ""));
@@ -301,7 +302,7 @@ namespace iText.Pdfocr.Tessdata {
                 properties.SetPageSegMode(3);
                 tesseractReader.SetTesseract4OcrEngineProperties(properties);
                 DoOcrAndSavePdfToPath(tesseractReader, TEST_IMAGES_DIRECTORY + filename + ".jpg", resultPdfPath, JavaUtil.ArraysAsList
-                    ("eng", "deu", "spa"), DeviceCmyk.BLACK);
+                    <String>("eng", "deu", "spa"), DeviceCmyk.BLACK);
                 NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(resultPdfPath, expectedPdfPath, GetTargetDirectory
                     (), "diff_"));
             }
@@ -368,8 +369,8 @@ namespace iText.Pdfocr.Tessdata {
             FileInfo file = new FileInfo(imgPath);
             String expected = "मानक हनिदी\nHindi";
             // correct result with specified arabic+english languages
-            NUnit.Framework.Assert.AreEqual(expected, GetTextFromPdf(tesseractReader, file, JavaUtil.ArraysAsList("hin"
-                , "eng"), NOTO_SANS_FONT_PATH));
+            NUnit.Framework.Assert.AreEqual(expected, GetTextFromPdf(tesseractReader, file, JavaUtil.ArraysAsList<String
+                >("hin", "eng"), NOTO_SANS_FONT_PATH));
             // incorrect result without specified english language
             NUnit.Framework.Assert.AreNotEqual(expected, GetTextFromPdf(tesseractReader, file, JavaCollectionsUtil.SingletonList
                 <String>("hin"), NOTO_SANS_FONT_PATH));
@@ -392,7 +393,7 @@ namespace iText.Pdfocr.Tessdata {
                 );
             // correct result with specified georgian+eng language
             NUnit.Framework.Assert.AreEqual(expected, result);
-            result = GetTextFromPdf(tesseractReader, file, JavaUtil.ArraysAsList("kat", "kat_old"), FREE_SANS_FONT_PATH
+            result = GetTextFromPdf(tesseractReader, file, JavaUtil.ArraysAsList<String>("kat", "kat_old"), FREE_SANS_FONT_PATH
                 );
             NUnit.Framework.Assert.AreEqual(expected, result);
         }
@@ -424,7 +425,7 @@ namespace iText.Pdfocr.Tessdata {
                 (TextPositioning.BY_WORDS));
             // correct result with specified spanish language
             String result = GetTextFromPdf(tesseractReader, file, 1, JavaCollectionsUtil.SingletonList<String>("ben"), 
-                JavaUtil.ArraysAsList(FREE_SANS_FONT_PATH, KOSUGI_FONT_PATH));
+                JavaUtil.ArraysAsList<String>(FREE_SANS_FONT_PATH, KOSUGI_FONT_PATH));
             NUnit.Framework.Assert.AreEqual(expected, result);
             NUnit.Framework.Assert.AreEqual(expected, GetTextFromPdf(tesseractReader, file, JavaCollectionsUtil.SingletonList
                 <String>("ben"), FREE_SANS_FONT_PATH));
@@ -455,8 +456,8 @@ namespace iText.Pdfocr.Tessdata {
             FileInfo file = new FileInfo(imgPath);
             String expected = "你 好\nni hao";
             // correct result with specified spanish language
-            NUnit.Framework.Assert.AreEqual(expected, GetTextFromPdf(tesseractReader, file, JavaUtil.ArraysAsList("chi_sim"
-                , "chi_tra"), NOTO_SANS_SC_FONT_PATH));
+            NUnit.Framework.Assert.AreEqual(expected, GetTextFromPdf(tesseractReader, file, JavaUtil.ArraysAsList<String
+                >("chi_sim", "chi_tra"), NOTO_SANS_SC_FONT_PATH));
             NUnit.Framework.Assert.AreEqual(expected, GetTextFromPdf(tesseractReader, file, JavaCollectionsUtil.SingletonList
                 <String>("chi_sim"), NOTO_SANS_SC_FONT_PATH));
             NUnit.Framework.Assert.AreEqual(expected, GetTextFromPdf(tesseractReader, file, JavaCollectionsUtil.SingletonList
@@ -467,8 +468,8 @@ namespace iText.Pdfocr.Tessdata {
                 <String>("chi_sim")));
             NUnit.Framework.Assert.AreNotEqual(expected, GetTextFromPdf(tesseractReader, file, JavaCollectionsUtil.SingletonList
                 <String>("chi_tra")));
-            NUnit.Framework.Assert.AreNotEqual(expected, GetTextFromPdf(tesseractReader, file, JavaUtil.ArraysAsList("chi_sim"
-                , "chi_tra")));
+            NUnit.Framework.Assert.AreNotEqual(expected, GetTextFromPdf(tesseractReader, file, JavaUtil.ArraysAsList<String
+                >("chi_sim", "chi_tra")));
             NUnit.Framework.Assert.IsFalse(GetTextFromPdf(tesseractReader, file, new List<String>()).Contains(expected
                 ));
         }
@@ -482,9 +483,9 @@ namespace iText.Pdfocr.Tessdata {
             NUnit.Framework.Assert.AreEqual(expectedSpanish, GetTextFromPdf(tesseractReader, file, JavaCollectionsUtil
                 .SingletonList<String>("spa")));
             NUnit.Framework.Assert.AreEqual(expectedSpanish, GetTextFromPdf(tesseractReader, file, JavaUtil.ArraysAsList
-                ("spa", "eng")));
+                <String>("spa", "eng")));
             NUnit.Framework.Assert.AreEqual(expectedSpanish, GetTextFromPdf(tesseractReader, file, JavaUtil.ArraysAsList
-                ("eng", "spa")));
+                <String>("eng", "spa")));
             // incorrect result when languages are not specified
             // or languages were specified in the wrong order
             NUnit.Framework.Assert.AreNotEqual(expectedSpanish, GetTextFromPdf(tesseractReader, file, JavaCollectionsUtil
@@ -503,7 +504,8 @@ namespace iText.Pdfocr.Tessdata {
                 (new FileInfo(SCRIPT_TESS_DATA_DIRECTORY)));
             // correct result with specified spanish language
             NUnit.Framework.Assert.IsTrue(GetTextFromPdf(tesseractReader, file, 1, JavaCollectionsUtil.SingletonList<String
-                >("Bengali"), JavaUtil.ArraysAsList(FREE_SANS_FONT_PATH, KOSUGI_FONT_PATH)).StartsWith(expected));
+                >("Bengali"), JavaUtil.ArraysAsList<String>(FREE_SANS_FONT_PATH, KOSUGI_FONT_PATH)).StartsWith(expected
+                ));
         }
 
         [NUnit.Framework.Test]
@@ -527,7 +529,8 @@ namespace iText.Pdfocr.Tessdata {
             tesseractReader.SetTesseract4OcrEngineProperties(tesseractReader.GetTesseract4OcrEngineProperties().SetPathToTessData
                 (new FileInfo(SCRIPT_TESS_DATA_DIRECTORY)));
             // correct result with specified japanese language
-            String result = GetTextFromPdf(tesseractReader, file, JavaUtil.ArraysAsList("Japanese"), KOSUGI_FONT_PATH);
+            String result = GetTextFromPdf(tesseractReader, file, JavaUtil.ArraysAsList<String>("Japanese"), KOSUGI_FONT_PATH
+                );
             NUnit.Framework.Assert.AreEqual(expected, result);
         }
 
@@ -555,8 +558,8 @@ namespace iText.Pdfocr.Tessdata {
             properties.SetMinimalConfidenceLevel(80);
             properties.SetPathToTessData(new FileInfo(LANG_TESS_DATA_DIRECTORY));
             tesseractReader.SetTesseract4OcrEngineProperties(properties);
-            String pdfText = GetTextFromPdf(tesseractReader, file, 1, JavaUtil.ArraysAsList("tha"), JavaUtil.ArraysAsList
-                (NOTO_SANS_THAI_FONT_PATH, NOTO_SANS_FONT_PATH));
+            String pdfText = GetTextFromPdf(tesseractReader, file, 1, JavaUtil.ArraysAsList<String>("tha"), JavaUtil.ArraysAsList
+                <String>(NOTO_SANS_THAI_FONT_PATH, NOTO_SANS_FONT_PATH));
             foreach (String e in expected) {
                 NUnit.Framework.Assert.IsTrue(pdfText.Contains(e));
             }

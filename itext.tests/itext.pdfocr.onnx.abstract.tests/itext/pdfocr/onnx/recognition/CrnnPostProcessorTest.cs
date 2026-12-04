@@ -29,7 +29,7 @@ namespace iText.Pdfocr.Onnx.Recognition {
     public class CrnnPostProcessorTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void InitWithInvalidVocabulary() {
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => new CrnnPostProcessor(null));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => new CrnnPostProcessor(null));
         }
 
         [NUnit.Framework.Test]

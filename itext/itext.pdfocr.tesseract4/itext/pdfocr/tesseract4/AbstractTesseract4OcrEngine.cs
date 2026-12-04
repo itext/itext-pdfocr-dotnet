@@ -59,8 +59,8 @@ namespace iText.Pdfocr.Tesseract4 {
     public abstract class AbstractTesseract4OcrEngine : IOcrEngine, IProductAware {
         /// <summary>Supported image formats.</summary>
         private static readonly ICollection<ImageType> SUPPORTED_IMAGE_FORMATS = JavaCollectionsUtil.UnmodifiableSet
-            (new HashSet<ImageType>(JavaUtil.ArraysAsList(ImageType.BMP, ImageType.PNG, ImageType.TIFF, ImageType.
-            JPEG)));
+            (new HashSet<ImageType>(JavaUtil.ArraysAsList<ImageType>(ImageType.BMP, ImageType.PNG, ImageType.TIFF, 
+            ImageType.JPEG)));
 
 //\cond DO_NOT_DOCUMENT
         internal ICollection<Guid> processedUUID = new HashSet<Guid>();

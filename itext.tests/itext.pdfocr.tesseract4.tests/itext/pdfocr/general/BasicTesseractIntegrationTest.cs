@@ -162,14 +162,14 @@ namespace iText.Pdfocr.General {
         [LogMessage(Tesseract4LogMessageConstant.CANNOT_READ_INPUT_IMAGE, Count = 1)]
         [NUnit.Framework.Test]
         public virtual void TestInputInvalidImage() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfOcrException), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<PdfOcrException>(() => {
                 FileInfo file1 = new FileInfo(TEST_IMAGES_DIRECTORY + "example.txt");
                 FileInfo file2 = new FileInfo(TEST_IMAGES_DIRECTORY + "example_05_corrupted.bmp");
                 FileInfo file3 = new FileInfo(TEST_IMAGES_DIRECTORY + "numbers_02.jpg");
                 tesseractReader.SetTesseract4OcrEngineProperties(tesseractReader.GetTesseract4OcrEngineProperties().SetPathToTessData
                     (GetTessDataDirectory()));
                 OcrPdfCreator ocrPdfCreator = new OcrPdfCreator(tesseractReader);
-                ocrPdfCreator.CreatePdf(JavaUtil.ArraysAsList(file3, file1, file2, file3), GetPdfWriter());
+                ocrPdfCreator.CreatePdf(JavaUtil.ArraysAsList<FileInfo>(file3, file1, file2, file3), GetPdfWriter());
             }
             );
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrExceptionMessageConstant.CANNOT_READ_INPUT_IMAGE_PARAMS
@@ -196,7 +196,7 @@ namespace iText.Pdfocr.General {
 
         [NUnit.Framework.Test]
         public virtual void TestNullPathToTessData() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfOcrTesseract4Exception), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<PdfOcrTesseract4Exception>(() => {
                 FileInfo file = new FileInfo(TEST_IMAGES_DIRECTORY + "spanish_01.jpg");
                 tesseractReader.SetTesseract4OcrEngineProperties(tesseractReader.GetTesseract4OcrEngineProperties().SetPathToTessData
                     (null));
@@ -209,7 +209,7 @@ namespace iText.Pdfocr.General {
 
         [NUnit.Framework.Test]
         public virtual void TestPathToTessDataWithoutData() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfOcrTesseract4Exception), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<PdfOcrTesseract4Exception>(() => {
                 FileInfo file = new FileInfo(TEST_IMAGES_DIRECTORY + "spanish_01.jpg");
                 tesseractReader.SetTesseract4OcrEngineProperties(tesseractReader.GetTesseract4OcrEngineProperties().SetPathToTessData
                     (new FileInfo("test/")));
@@ -223,7 +223,7 @@ namespace iText.Pdfocr.General {
         [LogMessage(PdfOcrTesseract4ExceptionMessageConstant.INCORRECT_LANGUAGE)]
         [NUnit.Framework.Test]
         public virtual void TestEmptyPathToTessData() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfOcrTesseract4Exception), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<PdfOcrTesseract4Exception>(() => {
                 FileInfo file = new FileInfo(TEST_IMAGES_DIRECTORY + "spanish_01.jpg");
                 Tesseract4OcrEngineProperties properties = tesseractReader.GetTesseract4OcrEngineProperties().SetPathToTessData
                     (new FileInfo("."));
@@ -241,8 +241,8 @@ namespace iText.Pdfocr.General {
         [NUnit.Framework.Test]
         public virtual void TestIncorrectLanguage() {
             FileInfo file = new FileInfo(TEST_IMAGES_DIRECTORY + "spanish_01.jpg");
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfOcrTesseract4Exception), () => GetTextFromPdf
-                (tesseractReader, file, JavaCollectionsUtil.SingletonList<String>("spa_new")));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfOcrTesseract4Exception>(() => GetTextFromPdf(tesseractReader
+                , file, JavaCollectionsUtil.SingletonList<String>("spa_new")));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrTesseract4ExceptionMessageConstant.INCORRECT_LANGUAGE
                 , "spa_new.traineddata", new FileInfo(LANG_TESS_DATA_DIRECTORY).FullName), exception.Message);
         }
@@ -251,8 +251,8 @@ namespace iText.Pdfocr.General {
         [NUnit.Framework.Test]
         public virtual void TestListOfLanguagesWithOneIncorrectLanguage() {
             FileInfo file = new FileInfo(TEST_IMAGES_DIRECTORY + "spanish_01.jpg");
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfOcrTesseract4Exception), () => GetTextFromPdf
-                (tesseractReader, file, JavaUtil.ArraysAsList("spa", "spa_new", "spa_old")));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfOcrTesseract4Exception>(() => GetTextFromPdf(tesseractReader
+                , file, JavaUtil.ArraysAsList<String>("spa", "spa_new", "spa_old")));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrTesseract4ExceptionMessageConstant.INCORRECT_LANGUAGE
                 , "spa_new.traineddata", new FileInfo(LANG_TESS_DATA_DIRECTORY).FullName), exception.Message);
         }
@@ -260,7 +260,7 @@ namespace iText.Pdfocr.General {
         [LogMessage(PdfOcrTesseract4ExceptionMessageConstant.INCORRECT_LANGUAGE, Count = 1)]
         [NUnit.Framework.Test]
         public virtual void TestIncorrectScriptsName() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfOcrTesseract4Exception), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<PdfOcrTesseract4Exception>(() => {
                 FileInfo file = new FileInfo(TEST_IMAGES_DIRECTORY + "spanish_01.jpg");
                 tesseractReader.SetTesseract4OcrEngineProperties(tesseractReader.GetTesseract4OcrEngineProperties().SetPathToTessData
                     (new FileInfo(SCRIPT_TESS_DATA_DIRECTORY)));
@@ -274,11 +274,11 @@ namespace iText.Pdfocr.General {
         [LogMessage(PdfOcrTesseract4ExceptionMessageConstant.INCORRECT_LANGUAGE, Count = 1)]
         [NUnit.Framework.Test]
         public virtual void TestListOfScriptsWithOneIncorrect() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfOcrTesseract4Exception), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<PdfOcrTesseract4Exception>(() => {
                 FileInfo file = new FileInfo(TEST_IMAGES_DIRECTORY + "spanish_01.jpg");
                 tesseractReader.SetTesseract4OcrEngineProperties(tesseractReader.GetTesseract4OcrEngineProperties().SetPathToTessData
                     (new FileInfo(SCRIPT_TESS_DATA_DIRECTORY)));
-                GetTextFromPdf(tesseractReader, file, JavaUtil.ArraysAsList("Georgian", "Japanese", "English"));
+                GetTextFromPdf(tesseractReader, file, JavaUtil.ArraysAsList<String>("Georgian", "Japanese", "English"));
             }
             );
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrTesseract4ExceptionMessageConstant.INCORRECT_LANGUAGE
@@ -307,7 +307,7 @@ namespace iText.Pdfocr.General {
         [NUnit.Framework.Test]
         public virtual void TestTxtStringOutput() {
             FileInfo file = new FileInfo(TEST_IMAGES_DIRECTORY + "multîpage.tiff");
-            IList<String> expectedOutput = JavaUtil.ArraysAsList("Multipage\nTIFF\nExample\nPage 1", "Multipage\nTIFF\nExample\nPage 2"
+            IList<String> expectedOutput = JavaUtil.ArraysAsList<String>("Multipage\nTIFF\nExample\nPage 1", "Multipage\nTIFF\nExample\nPage 2"
                 , "Multipage\nTIFF\nExample\nPage 4", "Multipage\nTIFF\nExample\nPage 5", "Multipage\nTIFF\nExample\nPage 6"
                 , "Multipage\nTIFF\nExample\nPage /", "Multipage\nTIFF\nExample\nPage 8", "Multipage\nTIFF\nExample\nPage 9"
                 );
@@ -320,7 +320,7 @@ namespace iText.Pdfocr.General {
         [NUnit.Framework.Test]
         public virtual void TestHocrStringOutput() {
             FileInfo file = new FileInfo(TEST_IMAGES_DIRECTORY + "multîpage.tiff");
-            IList<String> expectedOutput = JavaUtil.ArraysAsList("Multipage\nTIFF\nExample\nPage 1", "Multipage\nTIFF\nExample\nPage 2"
+            IList<String> expectedOutput = JavaUtil.ArraysAsList<String>("Multipage\nTIFF\nExample\nPage 1", "Multipage\nTIFF\nExample\nPage 2"
                 , "Multipage\nTIFF\nExample\nPage 4", "Multipage\nTIFF\nExample\nPage 5", "Multipage\nTIFF\nExample\nPage 6"
                 , "Multipage\nTIFF\nExample\nPage /", "Multipage\nTIFF\nExample\nPage 8", "Multipage\nTIFF\nExample\nPage 9"
                 );
@@ -335,7 +335,7 @@ namespace iText.Pdfocr.General {
         public virtual void Jpeg2000Test() {
             String imageName = "bee.jp2";
             FileInfo imageFile = new FileInfo(TEST_IMAGES_DIRECTORY + imageName);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfOcrInputTesseract4Exception), () => GetTextUsingTesseractFromImage
+            Exception e = NUnit.Framework.Assert.Catch<PdfOcrInputTesseract4Exception>(() => GetTextUsingTesseractFromImage
                 (tesseractReader, imageFile));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrTesseract4ExceptionMessageConstant.INCORRECT_INPUT_IMAGE_FORMAT
                 , imageName), e.Message);

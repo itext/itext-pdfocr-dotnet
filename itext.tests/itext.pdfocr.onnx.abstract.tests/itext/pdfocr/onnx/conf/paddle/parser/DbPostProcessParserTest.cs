@@ -55,9 +55,9 @@ namespace iText.Pdfocr.Onnx.Conf.Paddle.Parser {
         }
 
         public static IEnumerable<Object[]> ParseInvalidFieldTestParams() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { "thresh" }, new Object[] { "box_thresh" }, new 
-                Object[] { "unclip_ratio" }, new Object[] { "max_candidates" }, new Object[] { "use_dilation" }, new Object
-                [] { "score_mode" }, new Object[] { "box_type" } });
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { "thresh" }, new Object[] { "box_thresh"
+                 }, new Object[] { "unclip_ratio" }, new Object[] { "max_candidates" }, new Object[] { "use_dilation" }
+                , new Object[] { "score_mode" }, new Object[] { "box_type" } });
         }
 
         [NUnit.Framework.TestCaseSource("ParseInvalidFieldTestParams")]
@@ -65,8 +65,8 @@ namespace iText.Pdfocr.Onnx.Conf.Paddle.Parser {
             IDictionary<Object, Object> mapping = new Dictionary<Object, Object>();
             mapping.Put("name", "DBPostProcess");
             mapping.Put(field, "invalid_value");
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => DbPostProcessParser.Parse
-                (mapping, "PostProcess"));
+            Exception ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => DbPostProcessParser.Parse(mapping
+                , "PostProcess"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "PostProcess." + field), ex.Message);
         }

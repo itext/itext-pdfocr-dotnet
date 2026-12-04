@@ -1689,7 +1689,7 @@ namespace iText.Pdfocr.Onnx.Recognition {
             for (int i = 0; i < ops.Length; ++i) {
                 TransformOp op = ops[i];
                 if (cls.IsInstanceOfType(op)) {
-                    return (T)op;
+                    return (T)(object)op;
                 }
             }
             throw PaddleOcrInitException.PreProcessorOperationMissing(name);
@@ -1730,7 +1730,7 @@ namespace iText.Pdfocr.Onnx.Recognition {
         }
 
         private static String[] Add(String[] arr, String elem) {
-            String[] newArr = JavaUtil.ArraysCopyOf(arr, arr.Length + 1);
+            String[] newArr = JavaUtil.ArraysCopyOf<String>(arr, arr.Length + 1);
             newArr[arr.Length] = elem;
             return newArr;
         }

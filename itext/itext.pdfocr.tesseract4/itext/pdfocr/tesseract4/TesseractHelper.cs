@@ -210,7 +210,7 @@ namespace iText.Pdfocr.Tesseract4 {
                 }
             }
             if (bbox.Count == 0) {
-                bbox = JavaUtil.ArraysAsList(0f, 0f, 0f, 0f);
+                bbox = JavaUtil.ArraysAsList<float>(0f, 0f, 0f, 0f);
                 String id = node.Attr("id");
                 if (id != null && !unparsedBBoxes.ContainsKey(id)) {
                     unparsedBBoxes.Put(id, node);
@@ -402,7 +402,7 @@ namespace iText.Pdfocr.Tesseract4 {
              tesseract4OcrEngineProperties, IList<String> txt, IDictionary<String, iText.StyledXmlParser.Jsoup.Nodes.Node
             > unparsedBBoxes) {
             Rectangle pageBbox = ParseBBox(page, null, unparsedBBoxes);
-            IList<String> searchedClasses = JavaUtil.ArraysAsList(OCR_LINE, OCR_CAPTION);
+            IList<String> searchedClasses = JavaUtil.ArraysAsList<String>(OCR_LINE, OCR_CAPTION);
             Elements objects = new Elements();
             for (int i = 0; i < searchedClasses.Count; i++) {
                 Elements foundElements = page.GetElementsByClass(searchedClasses[i]);
@@ -505,7 +505,7 @@ namespace iText.Pdfocr.Tesseract4 {
                         (), bboxRect.GetTop()), new Point(bboxRect.GetRight(), bboxRect.GetBottom()) }));
                     if (iText.Commons.Utils.StringUtil.ReplaceAll(lineItems[0], NEW_LINE_OR_SPACE_PATTERN, "").Equals(iText.Commons.Utils.StringUtil.ReplaceAll
                         (GetTextInfosText(textInfos), SPACE_PATTERN, ""))) {
-                        lineItems = JavaUtil.ArraysCopyOfRange(lineItems, 1, lineItems.Length);
+                        lineItems = JavaUtil.ArraysCopyOfRange<String>(lineItems, 1, lineItems.Length);
                         AddToTextData(textData, MergeTextInfos(textInfos));
                         textInfos.Clear();
                     }

@@ -92,7 +92,7 @@ namespace iText.Pdfocr.Exceptions {
         /// <param name="messageParams">additional params.</param>
         /// <returns>object itself.</returns>
         public virtual iText.Pdfocr.Exceptions.PdfOcrException SetMessageParams(params String[] messageParams) {
-            this.messageParams = JavaUtil.ArraysAsList(messageParams);
+            this.messageParams = JavaUtil.ArraysAsList<String>(messageParams);
             return this;
         }
     }

@@ -54,9 +54,9 @@ namespace iText.Pdfocr.Onnx {
         [LogMessage(PdfOcrLogMessageConstant.COULD_NOT_FIND_CORRESPONDING_GLYPH_TO_UNICODE_CHARACTER, Ignore = true
             )]
         public virtual void MultiFilesTest() {
-            IList<FileInfo> files = JavaUtil.ArraysAsList(new FileInfo(TEST_IMAGE_DIRECTORY + "german_01.jpg"), new FileInfo
-                (TEST_IMAGE_DIRECTORY + "noisy_01.png"), new FileInfo(TEST_IMAGE_DIRECTORY + "nümbérs.jpg"), new FileInfo
-                (TEST_IMAGE_DIRECTORY + "example_04.png"));
+            IList<FileInfo> files = JavaUtil.ArraysAsList<FileInfo>(new FileInfo(TEST_IMAGE_DIRECTORY + "german_01.jpg"
+                ), new FileInfo(TEST_IMAGE_DIRECTORY + "noisy_01.png"), new FileInfo(TEST_IMAGE_DIRECTORY + "nümbérs.jpg"
+                ), new FileInfo(TEST_IMAGE_DIRECTORY + "example_04.png"));
             String dest = TARGET_DIRECTORY + "multiFiles.pdf";
             String cmp = TEST_DIRECTORY + "cmp_multiFiles.pdf";
             OcrPdfCreator ocrPdfCreator = new OcrPdfCreator(OcrEngineType.PADDLE.Get(), CreatorProperties());

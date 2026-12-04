@@ -55,7 +55,7 @@ namespace iText.Pdfocr {
 
         [NUnit.Framework.Test]
         public virtual void TestIncompatibleOutputIntentAndFontColorSpaceException() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 String testName = "testIncompatibleOutputIntentAndFontColorSpaceException";
                 String path = PdfHelper.GetDefaultImagePath();
                 String pdfPath = PdfHelper.GetTargetDirectory() + testName + ".pdf";
@@ -113,7 +113,7 @@ namespace iText.Pdfocr {
         [LogMessage(LayoutLogMessageConstant.TYPOGRAPHY_NOT_FOUND_WARNING, Count = 1)]
         [NUnit.Framework.Test]
         public virtual void TestNonCompliantThaiPdfA() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfOcrException), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<PdfOcrException>(() => {
                 String testName = "testNonCompliantThaiPdfA";
                 String path = PdfHelper.GetThaiImagePath();
                 String pdfPath = PdfHelper.GetTargetDirectory() + testName + ".pdf";
@@ -159,7 +159,7 @@ namespace iText.Pdfocr {
         [LogMessage(PdfOcrExceptionMessageConstant.CANNOT_CREATE_PDF_DOCUMENT, Count = 1)]
         [NUnit.Framework.Test]
         public virtual void TestPdfACreateWithoutPdfLangProperty() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfOcrException), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<PdfOcrException>(() => {
                 String testName = "testPdfACreateWithoutPdfLangProperty";
                 String path = PdfHelper.GetThaiImagePath();
                 String pdfPath = PdfHelper.GetTargetDirectory() + testName + ".pdf";

@@ -150,7 +150,7 @@ namespace iText.Pdfocr {
 
             private Rectangle CalcImageRect(Matrix ctm) {
                 Point[] points = TransformPoints(ctm, new Point(0, 0), new Point(0, 1), new Point(1, 0), new Point(1, 1));
-                return Rectangle.CalculateBBox(JavaUtil.ArraysAsList(points));
+                return Rectangle.CalculateBBox(JavaUtil.ArraysAsList<Point>(points));
             }
 
             private Point[] TransformPoints(Matrix transformationMatrix, params Point[] points) {

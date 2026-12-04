@@ -86,7 +86,7 @@ namespace iText.Pdfocr.Tesseract4 {
             properties.SetPathToTessData(GetTessDataDirectory());
             tesseractReader.SetTesseract4OcrEngineProperties(properties);
             DoOcrAndSavePdfToPath(tesseractReader, TEST_IMAGES_DIRECTORY + filename + ".jpg", resultPdfPath, JavaUtil.ArraysAsList
-                ("eng"), JavaUtil.ArraysAsList(NOTO_SANS_FONT_PATH), null, true);
+                <String>("eng"), JavaUtil.ArraysAsList<String>(NOTO_SANS_FONT_PATH), null, true);
             // So the goal of this test is to make text invisible and check if image is rotated.
             // Proper text recognition is compared in testHocrRotatedImage test by checking HOCR file.
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareVisually(resultPdfPath, expectedPdfPath, GetTargetDirectory
@@ -95,14 +95,14 @@ namespace iText.Pdfocr.Tesseract4 {
             expectedPdfPath = TEST_DOCUMENTS_DIRECTORY + filename + ".pdf";
             resultPdfPath = GetTargetDirectory() + filename + "_" + testName + ".pdf";
             DoOcrAndSavePdfToPath(tesseractReader, TEST_IMAGES_DIRECTORY + filename + ".jpg", resultPdfPath, JavaUtil.ArraysAsList
-                ("eng"), JavaUtil.ArraysAsList(NOTO_SANS_FONT_PATH), null, true);
+                <String>("eng"), JavaUtil.ArraysAsList<String>(NOTO_SANS_FONT_PATH), null, true);
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareVisually(resultPdfPath, expectedPdfPath, GetTargetDirectory
                 (), 18.5));
             filename = "270_degrees_rotated";
             expectedPdfPath = TEST_DOCUMENTS_DIRECTORY + filename + ".pdf";
             resultPdfPath = GetTargetDirectory() + filename + "_" + testName + ".pdf";
             DoOcrAndSavePdfToPath(tesseractReader, TEST_IMAGES_DIRECTORY + filename + ".jpg", resultPdfPath, JavaUtil.ArraysAsList
-                ("eng"), JavaUtil.ArraysAsList(NOTO_SANS_FONT_PATH), null, true);
+                <String>("eng"), JavaUtil.ArraysAsList<String>(NOTO_SANS_FONT_PATH), null, true);
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareVisually(resultPdfPath, expectedPdfPath, GetTargetDirectory
                 (), 18.5));
         }

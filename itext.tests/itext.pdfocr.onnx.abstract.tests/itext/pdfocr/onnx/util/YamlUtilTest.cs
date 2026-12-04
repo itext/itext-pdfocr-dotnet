@@ -44,7 +44,7 @@ namespace iText.Pdfocr.Onnx.Util {
                 ))) {
                 yaml = YamlUtil.DeserializeFromStream(@is);
             }
-            NUnit.Framework.Assert.IsInstanceOf(typeof(IDictionary), yaml);
+            NUnit.Framework.Assert.IsInstanceOf<IDictionary>(typeof(IDictionary), yaml);
             IDictionary<Object, Object> root = (IDictionary<Object, Object>)yaml;
             // String
             NUnit.Framework.Assert.AreEqual("Hello, YAML", root.Get("string_plain"));
@@ -83,7 +83,7 @@ namespace iText.Pdfocr.Onnx.Util {
  {
                 // Mapping (inline)
                 Object obj = root.Get("mapping_inline");
-                NUnit.Framework.Assert.IsInstanceOf(typeof(IDictionary), obj);
+                NUnit.Framework.Assert.IsInstanceOf<IDictionary>(typeof(IDictionary), obj);
                 IDictionary<Object, Object> mapping = (IDictionary<Object, Object>)obj;
                 NUnit.Framework.Assert.AreEqual(2, mapping.Count);
                 NUnit.Framework.Assert.AreEqual("Alice", mapping.Get("name"));
@@ -92,7 +92,7 @@ namespace iText.Pdfocr.Onnx.Util {
  {
                 // Mapping (block)
                 Object obj = root.Get("mapping_block");
-                NUnit.Framework.Assert.IsInstanceOf(typeof(IDictionary), obj);
+                NUnit.Framework.Assert.IsInstanceOf<IDictionary>(typeof(IDictionary), obj);
                 IDictionary<Object, Object> mapping = (IDictionary<Object, Object>)obj;
                 NUnit.Framework.Assert.AreEqual(3, mapping.Count);
                 NUnit.Framework.Assert.AreEqual("Bob", mapping.Get("name"));
@@ -141,7 +141,7 @@ namespace iText.Pdfocr.Onnx.Util {
 
         [NUnit.Framework.Test]
         public virtual void SequenceElementsTest() {
-            IList<int> seq = new List<int>(JavaUtil.ArraysAsList(1, 2, 3));
+            IList<int> seq = new List<int>(JavaUtil.ArraysAsList<int>(1, 2, 3));
             ICollection<Object> newSeq = YamlUtil.ObjToSequence(seq);
             NUnit.Framework.Assert.IsTrue(newSeq.Contains(1));
             NUnit.Framework.Assert.IsTrue(newSeq.Contains(2));
@@ -208,11 +208,11 @@ namespace iText.Pdfocr.Onnx.Util {
             NUnit.Framework.Assert.AreEqual(42.0, YamlUtil.ObjToFloat("42"));
             NUnit.Framework.Assert.AreEqual(double.NegativeInfinity, YamlUtil.ObjToFloat("-.inf"));
             NUnit.Framework.Assert.AreEqual(double.PositiveInfinity, YamlUtil.ObjToFloat(".inf"));
-            NUnit.Framework.Assert.IsTrue(double.IsNaN((double)YamlUtil.ObjToFloat(".nan")));
+            NUnit.Framework.Assert.IsTrue(double.IsNaN((double)(double)YamlUtil.ObjToFloat(".nan")));
         }
 
         private static void AssertObjectCollectionEquals(ICollection<Object> expected, Object actual) {
-            NUnit.Framework.Assert.IsInstanceOf(typeof(ICollection), actual);
+            NUnit.Framework.Assert.IsInstanceOf<ICollection>(typeof(ICollection), actual);
             NUnit.Framework.Assert.AreEqual(expected.ToArray(), ((ICollection<Object>)actual).ToArray());
         }
     }

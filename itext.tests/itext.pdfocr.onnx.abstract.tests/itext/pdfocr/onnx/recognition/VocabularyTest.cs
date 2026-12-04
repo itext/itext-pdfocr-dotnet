@@ -28,8 +28,8 @@ namespace iText.Pdfocr.Onnx.Recognition {
     public class VocabularyTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void InitWithInvalidArgs() {
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => new Vocabulary(null));
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => 
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => new Vocabulary(null));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => 
                         //                            U+1FAE0
                         new Vocabulary("ABC" + "\uD83E\uDEE0" + "DEF"));
         }
@@ -40,11 +40,11 @@ namespace iText.Pdfocr.Onnx.Recognition {
             NUnit.Framework.Assert.AreEqual("ABC", vocabulary.GetLookUpString());
             NUnit.Framework.Assert.AreEqual("ABC", vocabulary.ToString());
             NUnit.Framework.Assert.AreEqual(3, vocabulary.Size());
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => vocabulary.Map(-1));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => vocabulary.Map(-1));
             NUnit.Framework.Assert.AreEqual('A', vocabulary.Map(0));
             NUnit.Framework.Assert.AreEqual('B', vocabulary.Map(1));
             NUnit.Framework.Assert.AreEqual('C', vocabulary.Map(2));
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => vocabulary.Map(3));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => vocabulary.Map(3));
             NUnit.Framework.Assert.AreEqual(new Vocabulary("ABC").GetHashCode(), vocabulary.GetHashCode());
             NUnit.Framework.Assert.AreEqual(new Vocabulary("ABC"), vocabulary);
             NUnit.Framework.Assert.AreNotEqual(new Vocabulary("ABCD"), vocabulary);

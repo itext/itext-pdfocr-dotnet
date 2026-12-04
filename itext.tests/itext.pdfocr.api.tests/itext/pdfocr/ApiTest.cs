@@ -170,7 +170,7 @@ namespace iText.Pdfocr {
 
         [NUnit.Framework.Test]
         public virtual void TestImageRotationHandler() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(Exception), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<Exception>(() => {
                 OcrPdfCreatorProperties properties = new OcrPdfCreatorProperties();
                 properties.SetImageRotationHandler(new ApiTest.NotImplementedImageRotationHandler());
                 String testName = "testSetAndGetImageRotationHandler";
@@ -185,7 +185,7 @@ namespace iText.Pdfocr {
 
         [NUnit.Framework.Test]
         public virtual void TestImageRotationHandlerForTiff() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(Exception), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<Exception>(() => {
                 OcrPdfCreatorProperties properties = new OcrPdfCreatorProperties();
                 properties.SetImageRotationHandler(new ApiTest.NotImplementedImageRotationHandler());
                 String testName = "testSetAndGetImageRotationHandler";
@@ -221,8 +221,8 @@ namespace iText.Pdfocr {
         public virtual void TestTaggingNotSupported() {
             String input = PdfHelper.GetImagesTestDirectory() + "numbers_01.jpg";
             String pdfPath = PdfHelper.GetTargetDirectory() + "taggingNotSupported.pdf";
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfOcrException), () => PdfHelper.CreatePdf(pdfPath, new 
-                FileInfo(input), new OcrPdfCreatorProperties().SetTagged(true)));
+            Exception e = NUnit.Framework.Assert.Catch<PdfOcrException>(() => PdfHelper.CreatePdf(pdfPath, new FileInfo
+                (input), new OcrPdfCreatorProperties().SetTagged(true)));
             NUnit.Framework.Assert.AreEqual(PdfOcrExceptionMessageConstant.TAGGING_IS_NOT_SUPPORTED, e.Message);
         }
 

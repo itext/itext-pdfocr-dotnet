@@ -28,9 +28,9 @@ namespace iText.Pdfocr.Onnx.Util {
     public class MathUtilTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void ArgmaxWithInvalidArgs() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(Exception), () => MathUtil.Argmax(null));
+            Exception exception = NUnit.Framework.Assert.Catch<Exception>(() => MathUtil.Argmax(null));
             NUnit.Framework.Assert.IsTrue(exception is NullReferenceException || exception is ArgumentException);
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => MathUtil.Argmax(new float[0]));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => MathUtil.Argmax(new float[0]));
         }
 
         [NUnit.Framework.Test]
@@ -42,7 +42,7 @@ namespace iText.Pdfocr.Onnx.Util {
 
         [NUnit.Framework.Test]
         public virtual void ClampWithInvalidArgs() {
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => MathUtil.Clamp(2, 3, 1));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => MathUtil.Clamp(2, 3, 1));
         }
 
         [NUnit.Framework.Test]
@@ -54,11 +54,11 @@ namespace iText.Pdfocr.Onnx.Util {
 
         [NUnit.Framework.Test]
         public virtual void LogitTest() {
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => MathUtil.Logit(-0.1F));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => MathUtil.Logit(-0.1F));
             NUnit.Framework.Assert.AreEqual(float.NegativeInfinity, MathUtil.Logit(0F));
             NUnit.Framework.Assert.AreEqual(0F, MathUtil.Logit(0.5F));
             NUnit.Framework.Assert.AreEqual(float.PositiveInfinity, MathUtil.Logit(1F));
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => MathUtil.Logit(1.1F));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => MathUtil.Logit(1.1F));
         }
 
         [NUnit.Framework.Test]

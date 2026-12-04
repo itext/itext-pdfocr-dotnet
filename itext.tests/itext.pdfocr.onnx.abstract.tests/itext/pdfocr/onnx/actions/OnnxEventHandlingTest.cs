@@ -71,8 +71,7 @@ namespace iText.Pdfocr.Onnx.Actions {
             IList<FileInfo> images = JavaCollectionsUtil.SingletonList(imgFile);
             FileInfo outPdfFile = new FileInfo(DESTINATION_FOLDER + "ocrPdfCreatorCreatePdfFileNoImage.pdf");
             OcrPdfCreator ocrPdfCreator = new OcrPdfCreator(OCR_ENGINE);
-            NUnit.Framework.Assert.Catch(typeof(PdfOcrInputException), () => ocrPdfCreator.CreatePdfFile(images, outPdfFile
-                ));
+            NUnit.Framework.Assert.Catch<PdfOcrInputException>(() => ocrPdfCreator.CreatePdfFile(images, outPdfFile));
             // check ocr events
             NUnit.Framework.Assert.AreEqual(0, eventsHandler.GetEvents().Count);
         }
@@ -83,8 +82,7 @@ namespace iText.Pdfocr.Onnx.Actions {
             IList<FileInfo> images = JavaCollectionsUtil.SingletonList(imgFile);
             FileInfo outPdfFile = new FileInfo("no/no_file");
             OcrPdfCreator ocrPdfCreator = new OcrPdfCreator(OCR_ENGINE);
-            NUnit.Framework.Assert.Catch(typeof(System.IO.IOException), () => ocrPdfCreator.CreatePdfFile(images, outPdfFile
-                ));
+            NUnit.Framework.Assert.Catch<System.IO.IOException>(() => ocrPdfCreator.CreatePdfFile(images, outPdfFile));
             // check ocr events
             NUnit.Framework.Assert.AreEqual(0, eventsHandler.GetEvents().Count);
         }
@@ -94,8 +92,7 @@ namespace iText.Pdfocr.Onnx.Actions {
             FileInfo imgFile = new FileInfo(TEST_IMAGE_DIRECTORY + "numbers_01.jpg");
             IList<FileInfo> images = JavaCollectionsUtil.SingletonList(imgFile);
             OcrPdfCreator ocrPdfCreator = new OcrPdfCreator(OCR_ENGINE);
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => ocrPdfCreator.CreatePdfFile(images, null
-                ));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => ocrPdfCreator.CreatePdfFile(images, null));
             // check ocr events
             NUnit.Framework.Assert.AreEqual(0, eventsHandler.GetEvents().Count);
         }
@@ -167,8 +164,7 @@ namespace iText.Pdfocr.Onnx.Actions {
             FileInfo outPdfFile = new FileInfo(DESTINATION_FOLDER + "ocrPdfCreatorCreatePdfNoImage.pdf");
             PdfWriter pdfWriter = new PdfWriter(outPdfFile);
             OcrPdfCreator ocrPdfCreator = new OcrPdfCreator(OCR_ENGINE);
-            NUnit.Framework.Assert.Catch(typeof(PdfOcrInputException), () => ocrPdfCreator.CreatePdf(images, pdfWriter
-                ));
+            NUnit.Framework.Assert.Catch<PdfOcrInputException>(() => ocrPdfCreator.CreatePdf(images, pdfWriter));
             pdfWriter.Dispose();
             NUnit.Framework.Assert.AreEqual(0, eventsHandler.GetEvents().Count);
         }
@@ -178,7 +174,7 @@ namespace iText.Pdfocr.Onnx.Actions {
             FileInfo imgFile = new FileInfo(TEST_IMAGE_DIRECTORY + "numbers_01.jpg");
             IList<FileInfo> images = JavaCollectionsUtil.SingletonList(imgFile);
             OcrPdfCreator ocrPdfCreator = new OcrPdfCreator(OCR_ENGINE);
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => ocrPdfCreator.CreatePdf(images, null));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => ocrPdfCreator.CreatePdf(images, null));
             NUnit.Framework.Assert.AreEqual(1, eventsHandler.GetEvents().Count);
             ValidateUsageEvent(eventsHandler.GetEvents()[0], EventConfirmationType.ON_CLOSE);
         }
@@ -253,7 +249,7 @@ namespace iText.Pdfocr.Onnx.Actions {
         [LogMessage(PdfOcrLogMessageConstant.CANNOT_OPEN_INPUT_STREAM, LogLevel = LogLevelConstants.ERROR)]
         public virtual void DoImageOcrNoImageTest() {
             FileInfo imgFile = new FileInfo("uncknown");
-            NUnit.Framework.Assert.Catch(typeof(PdfOcrException), () => OCR_ENGINE.DoImageOcr(imgFile));
+            NUnit.Framework.Assert.Catch<PdfOcrException>(() => OCR_ENGINE.DoImageOcr(imgFile));
             NUnit.Framework.Assert.AreEqual(0, eventsHandler.GetEvents().Count);
         }
 
@@ -327,7 +323,7 @@ namespace iText.Pdfocr.Onnx.Actions {
             FileInfo imgFile = new FileInfo("no_image");
             IList<FileInfo> images = JavaUtil.ArraysAsList(imgFile, imgFile);
             FileInfo outPdfFile = new FileInfo(DESTINATION_FOLDER + " createTxtFileNoImage.pdf");
-            NUnit.Framework.Assert.Catch(typeof(PdfOcrException), () => OCR_ENGINE.CreateTxtFile(images, outPdfFile));
+            NUnit.Framework.Assert.Catch<PdfOcrException>(() => OCR_ENGINE.CreateTxtFile(images, outPdfFile));
             NUnit.Framework.Assert.AreEqual(0, eventsHandler.GetEvents().Count);
         }
 
@@ -337,8 +333,8 @@ namespace iText.Pdfocr.Onnx.Actions {
             FileInfo imgFile = new FileInfo(TEST_IMAGE_DIRECTORY + "numbers_01.jpg");
             IList<FileInfo> images = JavaUtil.ArraysAsList(imgFile, imgFile);
             FileInfo outPdfFile = new FileInfo("nopath/nofile");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfOcrException), () => OCR_ENGINE.CreateTxtFile(images, 
-                outPdfFile));
+            Exception e = NUnit.Framework.Assert.Catch<PdfOcrException>(() => OCR_ENGINE.CreateTxtFile(images, outPdfFile
+                ));
             NUnit.Framework.Assert.IsTrue(e.Message.Contains(PdfOcrExceptionMessageConstant.CANNOT_OPEN_OUTPUT_STREAM.
                 JSubstring(0, 20)));
             NUnit.Framework.Assert.IsTrue(e.Message.Contains("nopath"));
@@ -350,7 +346,7 @@ namespace iText.Pdfocr.Onnx.Actions {
         public virtual void CreateTxtFileNullOutFileTest() {
             FileInfo imgFile = new FileInfo(TEST_IMAGE_DIRECTORY + "numbers_01.jpg");
             IList<FileInfo> images = JavaUtil.ArraysAsList(imgFile, imgFile);
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => OCR_ENGINE.CreateTxtFile(images, null));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => OCR_ENGINE.CreateTxtFile(images, null));
             NUnit.Framework.Assert.AreEqual(0, eventsHandler.GetEvents().Count);
         }
 

@@ -29,16 +29,16 @@ namespace iText.Pdfocr.Onnx.Util {
     [NUnit.Framework.Category("UnitTest")]
     public class Dimensions2DUnitTest : ExtendedITextTest {
         public static IEnumerable<Object[]> EqualsFalse() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { new Dimensions2D(100, 20), null }, new Object
-                [] { new Dimensions2D(100, 20), "different class" }, new Object[] { new Dimensions2D(100, 700), new Dimensions2D
-                (100, 800) }, new Object[] { new Dimensions2D(100, 800), new Dimensions2D(200, 800) }, new Object[] { 
-                new Dimensions2D(100, 700), new Dimensions2D(200, 800) } });
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { new Dimensions2D(100, 20), null }, 
+                new Object[] { new Dimensions2D(100, 20), "different class" }, new Object[] { new Dimensions2D(100, 700
+                ), new Dimensions2D(100, 800) }, new Object[] { new Dimensions2D(100, 800), new Dimensions2D(200, 800)
+                 }, new Object[] { new Dimensions2D(100, 700), new Dimensions2D(200, 800) } });
         }
 
         public static IEnumerable<Object[]> EqualsTrue() {
             Dimensions2D dimensions2D = new Dimensions2D(100, 200);
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { dimensions2D, new Dimensions2D(100, 200) }, new 
-                Object[] { dimensions2D, dimensions2D } });
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { dimensions2D, new Dimensions2D(100, 
+                200) }, new Object[] { dimensions2D, dimensions2D } });
         }
 
         [NUnit.Framework.TestCaseSource("EqualsFalse")]

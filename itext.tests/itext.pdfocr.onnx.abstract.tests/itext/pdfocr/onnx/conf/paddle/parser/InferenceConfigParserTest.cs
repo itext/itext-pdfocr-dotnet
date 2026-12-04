@@ -53,8 +53,8 @@ namespace iText.Pdfocr.Onnx.Conf.Paddle.Parser {
         [NUnit.Framework.Test]
         public virtual void ParseInvalidRootTest() {
             MemoryStream stream = CreateTestStream("\"string\"");
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => InferenceConfigParser.Parse
-                (stream));
+            Exception ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => InferenceConfigParser.Parse(stream
+                ));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "<root>"), ex.Message);
         }
@@ -63,8 +63,8 @@ namespace iText.Pdfocr.Onnx.Conf.Paddle.Parser {
         public virtual void ParseInvalidPreProcessTest() {
             MemoryStream stream = CreateTestStream("PreProcess:\n" + "  unexpected: ~\n" + "PostProcess:\n" + "  name: DBPostProcess\n"
                 );
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => InferenceConfigParser.Parse
-                (stream));
+            Exception ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => InferenceConfigParser.Parse(stream
+                ));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_CONFIG_KEY
                 , "PreProcess.unexpected"), ex.Message);
         }
@@ -73,8 +73,8 @@ namespace iText.Pdfocr.Onnx.Conf.Paddle.Parser {
         public virtual void ParseInvalidPostProcessTest() {
             MemoryStream stream = CreateTestStream("PreProcess:\n" + "  transform_ops:\n" + "  - DetLabelEncode: null\n"
                  + "PostProcess:\n" + "  name: Unsupported\n");
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => InferenceConfigParser.Parse
-                (stream));
+            Exception ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => InferenceConfigParser.Parse(stream
+                ));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "PostProcess.name"), ex.Message);
         }

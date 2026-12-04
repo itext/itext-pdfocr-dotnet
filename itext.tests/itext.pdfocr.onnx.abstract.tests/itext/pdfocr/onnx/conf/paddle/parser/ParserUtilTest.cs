@@ -37,12 +37,12 @@ namespace iText.Pdfocr.Onnx.Conf.Paddle.Parser {
             NUnit.Framework.Assert.AreEqual(new String[] { "a", "b", "c" }, ParserUtil.CastToStringArray(JavaUtil.ArraysAsList
                 ((Object)"a", "b", "c"), "Obj"));
             // null instead of collection
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => ParserUtil.CastToStringArray
-                (null, "Obj"));
+            Exception ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => ParserUtil.CastToStringArray(null
+                , "Obj"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "Obj"), ex.Message);
             // null inside collection
-            ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => ParserUtil.CastToStringArray(JavaUtil.ArraysAsList
+            ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => ParserUtil.CastToStringArray(JavaUtil.ArraysAsList
                 ((Object)"a", null, "c"), "Obj"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "Obj.1"), ex.Message);
@@ -56,12 +56,12 @@ namespace iText.Pdfocr.Onnx.Conf.Paddle.Parser {
             // Key does not exist
             NUnit.Framework.Assert.AreEqual(1.0F, ParserUtil.GetOrDefault(MapOf("a", "3.14"), "Obj", "b", 1.0F));
             // Key exists and invalid
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => ParserUtil.GetOrDefault(MapOf
-                ("k", "x.xx"), "Obj", "k", 1.0F));
+            Exception ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => ParserUtil.GetOrDefault(MapOf("k"
+                , "x.xx"), "Obj", "k", 1.0F));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "Obj.k"), ex.Message);
-            ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => ParserUtil.GetOrDefault(MapOf("k", 
-                null), "Obj", "k", 1.0F));
+            ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => ParserUtil.GetOrDefault(MapOf("k", null), "Obj"
+                , "k", 1.0F));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "Obj.k"), ex.Message);
         }
@@ -76,16 +76,16 @@ namespace iText.Pdfocr.Onnx.Conf.Paddle.Parser {
             NUnit.Framework.Assert.AreSame(defaultValue, ParserUtil.GetOrDefault(MapOf("a", JavaUtil.ArraysAsList("3.14"
                 , "13.37")), "Obj", "b", defaultValue));
             // Key exists and invalid
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => ParserUtil.GetOrDefault(MapOf
-                ("k", JavaUtil.ArraysAsList("3.14", "x.xx")), "Obj", "k", defaultValue));
+            Exception ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => ParserUtil.GetOrDefault(MapOf("k"
+                , JavaUtil.ArraysAsList("3.14", "x.xx")), "Obj", "k", defaultValue));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "Obj.k.1"), ex.Message);
-            ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => ParserUtil.GetOrDefault(MapOf("k", 
-                "[]"), "Obj", "k", defaultValue));
+            ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => ParserUtil.GetOrDefault(MapOf("k", "[]"), "Obj"
+                , "k", defaultValue));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "Obj.k"), ex.Message);
-            ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => ParserUtil.GetOrDefault(MapOf("k", 
-                null), "Obj", "k", defaultValue));
+            ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => ParserUtil.GetOrDefault(MapOf("k", null), "Obj"
+                , "k", defaultValue));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "Obj.k"), ex.Message);
         }
@@ -98,12 +98,12 @@ namespace iText.Pdfocr.Onnx.Conf.Paddle.Parser {
             // Key does not exist
             NUnit.Framework.Assert.AreEqual(-1, ParserUtil.GetOrDefault(MapOf("a", "42"), "Obj", "b", -1));
             // Key exists and invalid
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => ParserUtil.GetOrDefault(MapOf
-                ("k", "xx"), "Obj", "k", -1));
+            Exception ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => ParserUtil.GetOrDefault(MapOf("k"
+                , "xx"), "Obj", "k", -1));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "Obj.k"), ex.Message);
-            ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => ParserUtil.GetOrDefault(MapOf("k", 
-                null), "Obj", "k", -1));
+            ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => ParserUtil.GetOrDefault(MapOf("k", null), "Obj"
+                , "k", -1));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "Obj.k"), ex.Message);
         }
@@ -118,16 +118,16 @@ namespace iText.Pdfocr.Onnx.Conf.Paddle.Parser {
             NUnit.Framework.Assert.AreSame(defaultValue, ParserUtil.GetOrDefault(MapOf("a", JavaUtil.ArraysAsList("42"
                 , "777")), "Obj", "b", defaultValue));
             // Key exists and invalid
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => ParserUtil.GetOrDefault(MapOf
-                ("k", JavaUtil.ArraysAsList("42", "xxx")), "Obj", "k", defaultValue));
+            Exception ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => ParserUtil.GetOrDefault(MapOf("k"
+                , JavaUtil.ArraysAsList("42", "xxx")), "Obj", "k", defaultValue));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "Obj.k.1"), ex.Message);
-            ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => ParserUtil.GetOrDefault(MapOf("k", 
-                "[]"), "Obj", "k", defaultValue));
+            ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => ParserUtil.GetOrDefault(MapOf("k", "[]"), "Obj"
+                , "k", defaultValue));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "Obj.k"), ex.Message);
-            ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => ParserUtil.GetOrDefault(MapOf("k", 
-                null), "Obj", "k", defaultValue));
+            ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => ParserUtil.GetOrDefault(MapOf("k", null), "Obj"
+                , "k", defaultValue));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "Obj.k"), ex.Message);
         }
@@ -142,12 +142,12 @@ namespace iText.Pdfocr.Onnx.Conf.Paddle.Parser {
             // Key does not exist
             NUnit.Framework.Assert.IsFalse(ParserUtil.GetOrDefault(MapOf("a", "true"), "Obj", "b", false));
             // Key exists and invalid
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => ParserUtil.GetOrDefault(MapOf
-                ("k", "xxxxx"), "Obj", "k", false));
+            Exception ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => ParserUtil.GetOrDefault(MapOf("k"
+                , "xxxxx"), "Obj", "k", false));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "Obj.k"), ex.Message);
-            ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => ParserUtil.GetOrDefault(MapOf("k", 
-                null), "Obj", "k", false));
+            ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => ParserUtil.GetOrDefault(MapOf("k", null), "Obj"
+                , "k", false));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "Obj.k"), ex.Message);
         }
@@ -164,12 +164,12 @@ namespace iText.Pdfocr.Onnx.Conf.Paddle.Parser {
             NUnit.Framework.Assert.AreEqual(defaultValue, ParserUtil.GetOrDefault(MapOf("a", "fast"), "Obj", "b", defaultValue
                 ));
             // Key exists and invalid
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => ParserUtil.GetOrDefault(MapOf
-                ("k", "xxxx"), "Obj", "k", defaultValue));
+            Exception ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => ParserUtil.GetOrDefault(MapOf("k"
+                , "xxxx"), "Obj", "k", defaultValue));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "Obj.k"), ex.Message);
-            ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => ParserUtil.GetOrDefault(MapOf("k", 
-                null), "Obj", "k", defaultValue));
+            ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => ParserUtil.GetOrDefault(MapOf("k", null), "Obj"
+                , "k", defaultValue));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "Obj.k"), ex.Message);
         }
@@ -186,12 +186,12 @@ namespace iText.Pdfocr.Onnx.Conf.Paddle.Parser {
             NUnit.Framework.Assert.AreEqual(defaultValue, ParserUtil.GetOrDefault(MapOf("a", "quad"), "Obj", "b", defaultValue
                 ));
             // Key exists and invalid
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => ParserUtil.GetOrDefault(MapOf
-                ("k", "xxx"), "Obj", "k", defaultValue));
+            Exception ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => ParserUtil.GetOrDefault(MapOf("k"
+                , "xxx"), "Obj", "k", defaultValue));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "Obj.k"), ex.Message);
-            ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => ParserUtil.GetOrDefault(MapOf("k", 
-                null), "Obj", "k", defaultValue));
+            ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => ParserUtil.GetOrDefault(MapOf("k", null), "Obj"
+                , "k", defaultValue));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "Obj.k"), ex.Message);
         }
@@ -210,12 +210,12 @@ namespace iText.Pdfocr.Onnx.Conf.Paddle.Parser {
             NUnit.Framework.Assert.AreEqual(defaultValue, ParserUtil.GetOrDefault(MapOf("a", "RGB"), "Obj", "b", defaultValue
                 ));
             // Key exists and invalid
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => ParserUtil.GetOrDefault(MapOf
-                ("k", "XXX"), "Obj", "k", defaultValue));
+            Exception ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => ParserUtil.GetOrDefault(MapOf("k"
+                , "XXX"), "Obj", "k", defaultValue));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "Obj.k"), ex.Message);
-            ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => ParserUtil.GetOrDefault(MapOf("k", 
-                null), "Obj", "k", defaultValue));
+            ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => ParserUtil.GetOrDefault(MapOf("k", null), "Obj"
+                , "k", defaultValue));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "Obj.k"), ex.Message);
         }

@@ -41,7 +41,7 @@ namespace iText.Pdfocr.Util {
         [NUnit.Framework.Test]
         public virtual void WriteToTextFileExceptionTest() {
             FileInfo nonExists = new FileInfo(PdfHelper.GetImagesTestDirectory());
-            NUnit.Framework.Assert.Catch(typeof(Exception), () => PdfOcrFileUtil.WriteToTextFile(nonExists.FullName, "some text"
+            NUnit.Framework.Assert.Catch<Exception>(() => PdfOcrFileUtil.WriteToTextFile(nonExists.FullName, "some text"
                 ));
         }
 
@@ -57,8 +57,7 @@ namespace iText.Pdfocr.Util {
         [LogMessage(PdfOcrLogMessageConstant.CANNOT_OPEN_OUTPUT_STREAM, Ignore = true)]
         public virtual void ConvertToOutputStreamExceptionTest() {
             FileInfo nonExists = new FileInfo(PdfHelper.GetImagesTestDirectory());
-            NUnit.Framework.Assert.Catch(typeof(Exception), () => PdfOcrFileUtil.ConvertToOutputStream(nonExists).Dispose
-                ());
+            NUnit.Framework.Assert.Catch<Exception>(() => PdfOcrFileUtil.ConvertToOutputStream(nonExists).Dispose());
         }
 
         [NUnit.Framework.Test]
@@ -67,7 +66,7 @@ namespace iText.Pdfocr.Util {
             FileInfo nonExists = new FileInfo(PdfHelper.GetImagesTestDirectory() + "nonExistsFile");
             IList<FileInfo> list = new List<FileInfo>();
             list.Add(nonExists);
-            NUnit.Framework.Assert.Catch(typeof(Exception), () => PdfOcrFileUtil.ConvertToInputStreams(list));
+            NUnit.Framework.Assert.Catch<Exception>(() => PdfOcrFileUtil.ConvertToInputStreams(list));
         }
     }
 }

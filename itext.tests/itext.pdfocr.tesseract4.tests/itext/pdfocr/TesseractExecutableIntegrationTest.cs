@@ -34,7 +34,7 @@ namespace iText.Pdfocr {
         [NUnit.Framework.Test]
         public virtual void TestNullPathToTesseractExecutable() {
             FileInfo file = new FileInfo(TEST_IMAGES_DIRECTORY + "spanish_01.jpg");
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfOcrTesseract4Exception), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<PdfOcrTesseract4Exception>(() => {
                 Tesseract4ExecutableOcrEngine tesseractExecutableReader = new Tesseract4ExecutableOcrEngine(new Tesseract4OcrEngineProperties
                     ());
                 tesseractExecutableReader.SetPathToExecutable(null);
@@ -49,8 +49,8 @@ namespace iText.Pdfocr {
         [NUnit.Framework.Test]
         public virtual void TestEmptyPathToTesseractExecutable() {
             FileInfo file = new FileInfo(TEST_IMAGES_DIRECTORY + "spanish_01.jpg");
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfOcrTesseract4Exception), () => GetTextFromPdf
-                (new Tesseract4ExecutableOcrEngine("", new Tesseract4OcrEngineProperties()), file));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfOcrTesseract4Exception>(() => GetTextFromPdf(new Tesseract4ExecutableOcrEngine
+                ("", new Tesseract4OcrEngineProperties()), file));
             NUnit.Framework.Assert.AreEqual(PdfOcrTesseract4ExceptionMessageConstant.CANNOT_FIND_PATH_TO_TESSERACT_EXECUTABLE
                 , exception.Message);
         }
@@ -60,9 +60,8 @@ namespace iText.Pdfocr {
         [NUnit.Framework.Test]
         public virtual void TestIncorrectPathToTesseractExecutable() {
             FileInfo file = new FileInfo(TEST_IMAGES_DIRECTORY + "spanish_01.jpg");
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfOcrTesseract4Exception), () => GetTextFromPdf
-                (new Tesseract4ExecutableOcrEngine("path\\to\\executable\\", new Tesseract4OcrEngineProperties()), file
-                ));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfOcrTesseract4Exception>(() => GetTextFromPdf(new Tesseract4ExecutableOcrEngine
+                ("path\\to\\executable\\", new Tesseract4OcrEngineProperties()), file));
             NUnit.Framework.Assert.AreEqual(PdfOcrTesseract4ExceptionMessageConstant.TESSERACT_NOT_FOUND, exception.Message
                 );
         }

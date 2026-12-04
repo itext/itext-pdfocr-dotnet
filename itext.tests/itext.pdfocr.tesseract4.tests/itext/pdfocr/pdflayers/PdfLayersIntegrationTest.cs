@@ -100,9 +100,9 @@ namespace iText.Pdfocr.Pdflayers {
         public virtual void TestTextFromPdfLayersFromMultiPagePdf() {
             String testName = "testTextFromPdfLayersFromMultiPagePdf";
             String pdfPath = GetTargetDirectory() + testName + ".pdf";
-            IList<FileInfo> files = JavaUtil.ArraysAsList(new FileInfo(TEST_IMAGES_DIRECTORY + "german_01.jpg"), new FileInfo
-                (TEST_IMAGES_DIRECTORY + "tèst/noisy_01.png"), new FileInfo(TEST_IMAGES_DIRECTORY + "nümbérs.jpg"), new 
-                FileInfo(TEST_IMAGES_DIRECTORY + "example_04.png"));
+            IList<FileInfo> files = JavaUtil.ArraysAsList<FileInfo>(new FileInfo(TEST_IMAGES_DIRECTORY + "german_01.jpg"
+                ), new FileInfo(TEST_IMAGES_DIRECTORY + "tèst/noisy_01.png"), new FileInfo(TEST_IMAGES_DIRECTORY + "nümbérs.jpg"
+                ), new FileInfo(TEST_IMAGES_DIRECTORY + "example_04.png"));
             OcrPdfCreatorProperties properties = new OcrPdfCreatorProperties();
             properties.SetImageLayerName("image");
             properties.SetTextLayerName("text");

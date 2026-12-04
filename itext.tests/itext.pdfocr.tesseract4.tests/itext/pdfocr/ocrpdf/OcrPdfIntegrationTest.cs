@@ -133,8 +133,9 @@ namespace iText.Pdfocr.Ocrpdf {
 
         [NUnit.Framework.Test]
         public virtual void MultiFilesTest() {
-            IList<FileInfo> files = JavaUtil.ArraysAsList(new FileInfo(TEST_IMAGES_DIRECTORY + "german_01.jpg"), new FileInfo
-                (TEST_IMAGES_DIRECTORY + "noisy_01.png"), new FileInfo(TEST_IMAGES_DIRECTORY + "nümbérs.jpg"));
+            IList<FileInfo> files = JavaUtil.ArraysAsList<FileInfo>(new FileInfo(TEST_IMAGES_DIRECTORY + "german_01.jpg"
+                ), new FileInfo(TEST_IMAGES_DIRECTORY + "noisy_01.png"), new FileInfo(TEST_IMAGES_DIRECTORY + "nümbérs.jpg"
+                ));
             String resultPdfPath = TARGET_DIRECTORY + "multiFiles_" + testType + ".pdf";
             String expectedPdfPath = CMP_DIRECTORY + "cmp_multiFiles.pdf";
             OcrPdfCreatorProperties properties = CreatorProperties("Text1", "Image1", DeviceCmyk.CYAN);
@@ -151,7 +152,7 @@ namespace iText.Pdfocr.Ocrpdf {
         [LogMessage(PdfOcrLogMessageConstant.CANNOT_OCR_IMAGE, LogLevel = LogLevelConstants.ERROR)]
         [LogMessage(Tesseract4LogMessageConstant.CANNOT_READ_INPUT_IMAGE, LogLevel = LogLevelConstants.ERROR)]
         public virtual void Jpeg2000Test() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfOcrInputTesseract4Exception), () => MakeSearchableWithoutCompare
+            Exception e = NUnit.Framework.Assert.Catch<PdfOcrInputTesseract4Exception>(() => MakeSearchableWithoutCompare
                 ("jpeg2000"));
             String message = e.Message;
             // Exception message is each run unique and looks like
@@ -165,7 +166,7 @@ namespace iText.Pdfocr.Ocrpdf {
         [LogMessage(PdfOcrLogMessageConstant.CANNOT_OCR_IMAGE, LogLevel = LogLevelConstants.ERROR)]
         [LogMessage(Tesseract4LogMessageConstant.CANNOT_READ_INPUT_IMAGE, LogLevel = LogLevelConstants.ERROR)]
         public virtual void Jbig2Test() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfOcrInputTesseract4Exception), () => MakeSearchableWithoutCompare
+            Exception e = NUnit.Framework.Assert.Catch<PdfOcrInputTesseract4Exception>(() => MakeSearchableWithoutCompare
                 ("jbig2"));
             String message = e.Message;
             // Exception message is each run unique and looks like

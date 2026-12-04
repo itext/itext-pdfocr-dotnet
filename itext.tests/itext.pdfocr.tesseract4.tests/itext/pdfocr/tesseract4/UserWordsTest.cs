@@ -60,7 +60,7 @@ namespace iText.Pdfocr.Tesseract4 {
         [NUnit.Framework.Test]
         public virtual void TestCustomUserWords() {
             String imgPath = TEST_IMAGES_DIRECTORY + "wierdwords.png";
-            IList<String> userWords = JavaUtil.ArraysAsList("he23llo", "qwetyrtyqpwe-rty");
+            IList<String> userWords = JavaUtil.ArraysAsList<String>("he23llo", "qwetyrtyqpwe-rty");
             Tesseract4OcrEngineProperties properties = tesseractReader.GetTesseract4OcrEngineProperties();
             properties.SetLanguages(JavaUtil.ArraysAsList("fra"));
             properties.SetUserWords("fra", userWords);
@@ -77,7 +77,7 @@ namespace iText.Pdfocr.Tesseract4 {
             String expectedOutput = "B1adeb1ab1a";
             Tesseract4OcrEngineProperties properties = tesseractReader.GetTesseract4OcrEngineProperties();
             properties.SetLanguages(JavaUtil.ArraysAsList("fra", "eng"));
-            properties.SetUserWords("eng", JavaUtil.ArraysAsList("b1adeb1ab1a"));
+            properties.SetUserWords("eng", JavaUtil.ArraysAsList<String>("b1adeb1ab1a"));
             tesseractReader.SetTesseract4OcrEngineProperties(properties);
             String result = GetRecognizedTextFromTextFile(tesseractReader, imgPath);
             result = result.Replace("\n", "").Replace("\f", "");
@@ -89,7 +89,7 @@ namespace iText.Pdfocr.Tesseract4 {
 
         [NUnit.Framework.Test]
         public virtual void TestUserWordsWithLanguageNotInList() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfOcrTesseract4Exception), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<PdfOcrTesseract4Exception>(() => {
                 String userWords = TEST_DOCUMENTS_DIRECTORY + "userwords.txt";
                 Tesseract4OcrEngineProperties properties = tesseractReader.GetTesseract4OcrEngineProperties();
                 properties.SetUserWords("spa", new FileStream(userWords, FileMode.Open, FileAccess.Read));
@@ -102,9 +102,9 @@ namespace iText.Pdfocr.Tesseract4 {
 
         [NUnit.Framework.Test]
         public virtual void TestIncorrectLanguageForUserWordsAsList() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfOcrTesseract4Exception), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<PdfOcrTesseract4Exception>(() => {
                 Tesseract4OcrEngineProperties properties = tesseractReader.GetTesseract4OcrEngineProperties();
-                properties.SetUserWords("eng1", JavaUtil.ArraysAsList("word1", "word2"));
+                properties.SetUserWords("eng1", JavaUtil.ArraysAsList<String>("word1", "word2"));
                 properties.SetLanguages(new List<String>());
             }
             );
@@ -130,7 +130,7 @@ namespace iText.Pdfocr.Tesseract4 {
             String userWords = TEST_DOCUMENTS_DIRECTORY + "userwords.txt";
             Tesseract4OcrEngineProperties properties = tesseractReader.GetTesseract4OcrEngineProperties();
             properties.SetPathToUserWordsFile(userWords);
-            properties.SetLanguages(JavaUtil.ArraysAsList("eng"));
+            properties.SetLanguages(JavaUtil.ArraysAsList<String>("eng"));
             tesseractReader.SetTesseract4OcrEngineProperties(properties);
             String imgPath = TEST_IMAGES_DIRECTORY + "numbers_01.jpg";
             tesseractReader.DoImageOcr(new FileInfo(imgPath));

@@ -28,10 +28,9 @@ namespace iText.Pdfocr.Onnx.Orientation {
     public class OnnxOrientationPredictorUnitTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void NullModelPathTest() {
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => OnnxOrientationPredictor.MobileNetV3(null
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => OnnxOrientationPredictor.MobileNetV3(null));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => OnnxOrientationPredictor.MobileNetV3(null, null
                 ));
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => OnnxOrientationPredictor.MobileNetV3(null
-                , null));
         }
     }
 }

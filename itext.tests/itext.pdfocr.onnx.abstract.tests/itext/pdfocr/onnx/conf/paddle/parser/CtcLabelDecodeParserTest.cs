@@ -45,8 +45,8 @@ namespace iText.Pdfocr.Onnx.Conf.Paddle.Parser {
             IDictionary<Object, Object> mapping = new Dictionary<Object, Object>();
             mapping.Put("name", "CTCLabelDecode");
             mapping.Put("character_dict", "random string");
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => CtcLabelDecodeParser.Parse
-                (mapping, "PostProcess"));
+            Exception ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => CtcLabelDecodeParser.Parse(mapping
+                , "PostProcess"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "PostProcess.character_dict"), ex.Message);
         }

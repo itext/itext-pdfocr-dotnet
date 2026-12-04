@@ -50,7 +50,8 @@ namespace iText.Pdfocr.Onnx {
             .CurrentContext.TestDirectory) + "/resources/itext/pdfocr/models/parseq-00b40714.onnx";
 
         public static IEnumerable<Object[]> OcrEngines() {
-            return JavaUtil.ArraysToEnumerable(OcrEngineType.All()).Select((type) => new Object[] { type }).ToList();
+            return JavaUtil.ArraysToEnumerable<OcrEngineType>(OcrEngineType.All()).Select((type) => new Object[] { type
+                 }).ToList();
         }
 
         [NUnit.Framework.OneTimeSetUp]

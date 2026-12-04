@@ -30,18 +30,18 @@ namespace iText.Pdfocr.Onnx {
     public class ImageResizeOptionsTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void InitWithInvalidChannelConfiguration() {
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => new ImageResizeOptions(null, 800, 600));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => new ImageResizeOptions(null, 800, 600));
         }
 
         [NUnit.Framework.Test]
         public virtual void InitWithInvalidPaddingStrategy() {
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => new ImageResizeOptions(ImageChannelConfiguration
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => new ImageResizeOptions(ImageChannelConfiguration
                 .BGR, 800, 600, null));
         }
 
         [NUnit.Framework.Test]
         public virtual void InitWithInvalidMinWidth() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new ImageResizeOptions(ImageChannelConfiguration
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => new ImageResizeOptions(ImageChannelConfiguration
                 .BGR, 0, 10, 100, 100));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.MIN_WIDTH_SHOULD_BE_POSITIVE
                 , 0), e.Message);
@@ -49,7 +49,7 @@ namespace iText.Pdfocr.Onnx {
 
         [NUnit.Framework.Test]
         public virtual void InitWithInvalidMinHeight() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new ImageResizeOptions(ImageChannelConfiguration
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => new ImageResizeOptions(ImageChannelConfiguration
                 .BGR, 10, 0, 100, 100));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.MIN_HEIGHT_SHOULD_BE_POSITIVE
                 , 0), e.Message);
@@ -58,12 +58,12 @@ namespace iText.Pdfocr.Onnx {
         [NUnit.Framework.Test]
         public virtual void InitWithInvalidMaxWidth() {
             // max < min
-            Exception e1 = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new ImageResizeOptions(ImageChannelConfiguration
+            Exception e1 = NUnit.Framework.Assert.Catch<ArgumentException>(() => new ImageResizeOptions(ImageChannelConfiguration
                 .BGR, 10, 10, 9, 100));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.MAX_WIDTH_SHOULD_NOT_BE_LESS_THAN_MIN
                 , 9), e1.Message);
             // max not multiple
-            Exception e2 = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new ImageResizeOptions(ImageChannelConfiguration
+            Exception e2 = NUnit.Framework.Assert.Catch<ArgumentException>(() => new ImageResizeOptions(ImageChannelConfiguration
                 .BGR, 10, 10, 99, 100, 10, 1, PaddingStrategy.BOTTOM_RIGHT_BLACK));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.MAX_WIDTH_SHOULD_BE_A_MULTIPLE
                 , 10, 99), e2.Message);
@@ -72,12 +72,12 @@ namespace iText.Pdfocr.Onnx {
         [NUnit.Framework.Test]
         public virtual void InitWithInvalidMaxHeight() {
             // max < min
-            Exception e1 = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new ImageResizeOptions(ImageChannelConfiguration
+            Exception e1 = NUnit.Framework.Assert.Catch<ArgumentException>(() => new ImageResizeOptions(ImageChannelConfiguration
                 .BGR, 10, 10, 100, 9));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.MAX_HEIGHT_SHOULD_NOT_BE_LESS_THAN_MIN
                 , 9), e1.Message);
             // max not multiple
-            Exception e2 = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new ImageResizeOptions(ImageChannelConfiguration
+            Exception e2 = NUnit.Framework.Assert.Catch<ArgumentException>(() => new ImageResizeOptions(ImageChannelConfiguration
                 .BGR, 10, 10, 100, 99, 1, 10, PaddingStrategy.BOTTOM_RIGHT_BLACK));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.MAX_HEIGHT_SHOULD_BE_A_MULTIPLE
                 , 10, 99), e2.Message);
@@ -85,7 +85,7 @@ namespace iText.Pdfocr.Onnx {
 
         [NUnit.Framework.Test]
         public virtual void InitWithInvalidWidthMultiple() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new ImageResizeOptions(ImageChannelConfiguration
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => new ImageResizeOptions(ImageChannelConfiguration
                 .BGR, 10, 10, 100, 100, 0, 10, PaddingStrategy.BOTTOM_RIGHT_BLACK));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.WIDTH_MULTIPLE_SHOULD_BE_POSITIVE
                 , 0), e.Message);
@@ -93,7 +93,7 @@ namespace iText.Pdfocr.Onnx {
 
         [NUnit.Framework.Test]
         public virtual void InitWithInvalidHeightMultiple() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new ImageResizeOptions(ImageChannelConfiguration
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => new ImageResizeOptions(ImageChannelConfiguration
                 .BGR, 10, 10, 100, 100, 10, 0, PaddingStrategy.BOTTOM_RIGHT_BLACK));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.HEIGHT_MULTIPLE_SHOULD_BE_POSITIVE
                 , 0), e.Message);

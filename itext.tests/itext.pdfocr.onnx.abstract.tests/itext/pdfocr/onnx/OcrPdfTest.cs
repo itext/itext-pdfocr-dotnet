@@ -128,16 +128,16 @@ namespace iText.Pdfocr.Onnx {
         [LogMessage(KernelLogMessageConstant.JPXDECODE_FILTER_DECODING, LogLevel = LogLevelConstants.INFO)]
         [LogMessage(PdfOcrLogMessageConstant.CANNOT_OCR_IMAGE, LogLevel = LogLevelConstants.ERROR)]
         public virtual void Jpeg2000Test() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfOcrInputException), () => MakeSearchableWithoutCompare
-                ("jpeg2000"));
+            Exception e = NUnit.Framework.Assert.Catch<PdfOcrInputException>(() => MakeSearchableWithoutCompare("jpeg2000"
+                ));
             NUnit.Framework.Assert.AreEqual(PdfOcrOnnxExceptionMessageConstant.FAILED_TO_READ_IMAGE, e.Message);
         }
 
         [NUnit.Framework.Test]
         [LogMessage(PdfOcrLogMessageConstant.CANNOT_OCR_IMAGE, LogLevel = LogLevelConstants.ERROR)]
         public virtual void Jbig2Test() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfOcrInputException), () => MakeSearchableWithoutCompare
-                ("jbig2"));
+            Exception e = NUnit.Framework.Assert.Catch<PdfOcrInputException>(() => MakeSearchableWithoutCompare("jbig2"
+                ));
             NUnit.Framework.Assert.AreEqual(PdfOcrOnnxExceptionMessageConstant.FAILED_TO_READ_IMAGE, e.Message);
         }
 

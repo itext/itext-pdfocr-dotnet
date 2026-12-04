@@ -88,7 +88,7 @@ namespace iText.Pdfocr.Onnx.Conf.Paddle.Parser {
                 if (elem == null) {
                     throw ConfigParserException.UnexpectedValueForKey(keyCtx + "." + idx);
                 }
-                casted[idx] = (int)elem;
+                casted[idx] = (int)(int)elem;
             }
             return casted;
         }
@@ -219,7 +219,7 @@ namespace iText.Pdfocr.Onnx.Conf.Paddle.Parser {
             if (casted == null) {
                 throw ConfigParserException.UnexpectedValueForKey(keyCtx + "." + key);
             }
-            return (int)casted;
+            return (int)(int)casted;
         }
 //\endcond
 
@@ -285,7 +285,7 @@ namespace iText.Pdfocr.Onnx.Conf.Paddle.Parser {
             if (casted == null) {
                 throw ConfigParserException.UnexpectedValueForKey(keyCtx + "." + key);
             }
-            return (bool)casted;
+            return (bool)(bool)casted;
         }
 //\endcond
 

@@ -51,23 +51,23 @@ namespace iText.Pdfocr.Onnx.Conf.Paddle.Parser {
 
         [NUnit.Framework.Test]
         public virtual void ParseInvalidRootTest() {
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => DecodeImageParser.Parse("invalid_value"
+            Exception ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => DecodeImageParser.Parse("invalid_value"
                 , "Op"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "Op"), ex.Message);
         }
 
         public static IEnumerable<Object[]> ParseInvalidFieldTestParams() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { "channel_first" }, new Object[] { "img_mode" }
-                 });
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { "channel_first" }, new Object[] { "img_mode"
+                 } });
         }
 
         [NUnit.Framework.TestCaseSource("ParseInvalidFieldTestParams")]
         public virtual void ParseInvalidFieldTest(String field) {
             IDictionary<Object, Object> mapping = new Dictionary<Object, Object>();
             mapping.Put(field, "invalid_value");
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(ConfigParserException), () => DecodeImageParser.Parse(mapping
-                , "Op"));
+            Exception ex = NUnit.Framework.Assert.Catch<ConfigParserException>(() => DecodeImageParser.Parse(mapping, 
+                "Op"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfOcrOnnxExceptionMessageConstant.UNEXPECTED_VALUE_FOR_CONFIG_KEY
                 , "Op." + field), ex.Message);
         }

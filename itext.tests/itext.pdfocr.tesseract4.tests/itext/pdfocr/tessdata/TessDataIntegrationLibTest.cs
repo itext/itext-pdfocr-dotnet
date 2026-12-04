@@ -43,7 +43,7 @@ namespace iText.Pdfocr.Tessdata {
             )]
         [NUnit.Framework.Test]
         public virtual void TestTessDataWithNonAsciiPath() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfOcrTesseract4Exception), () => 
+            Exception exception = NUnit.Framework.Assert.Catch<PdfOcrTesseract4Exception>(() => 
                         // Throws exception for the tesseract lib test
                         DoOcrAndGetTextUsingTessDataByNonAsciiPath());
             NUnit.Framework.Assert.AreEqual(PdfOcrTesseract4ExceptionMessageConstant.PATH_TO_TESS_DATA_DIRECTORY_CONTAINS_NON_ASCII_CHARACTERS
@@ -84,7 +84,8 @@ namespace iText.Pdfocr.Tessdata {
             properties.SetLanguages(JavaUtil.ArraysAsList("tha", "eng"));
             tesseractReader.SetTesseract4OcrEngineProperties(properties);
             DoOcrAndSavePdfToPath(tesseractReader, TEST_IMAGES_DIRECTORY + filename + ".jpg", resultPdfPath, JavaUtil.ArraysAsList
-                ("tha", "eng"), JavaUtil.ArraysAsList(NOTO_SANS_THAI_FONT_PATH, NOTO_SANS_FONT_PATH), DeviceRgb.RED);
+                <String>("tha", "eng"), JavaUtil.ArraysAsList<String>(NOTO_SANS_THAI_FONT_PATH, NOTO_SANS_FONT_PATH), 
+                DeviceRgb.RED);
             bool javaTest = new CompareTool().CompareByContent(resultPdfPath, expectedPdfPathJava, GetTargetDirectory(
                 ), "diff_") == null;
             bool dotNetTest = new CompareTool().CompareByContent(resultPdfPath, expectedPdfPathDotNet, GetTargetDirectory
@@ -109,7 +110,7 @@ namespace iText.Pdfocr.Tessdata {
             properties.SetLanguages(JavaUtil.ArraysAsList("tha"));
             tesseractReader.SetTesseract4OcrEngineProperties(properties);
             DoOcrAndSavePdfToPath(tesseractReader, TEST_IMAGES_DIRECTORY + filename + ".jpg", resultPdfPath, JavaUtil.ArraysAsList
-                ("tha"), JavaUtil.ArraysAsList(NOTO_SANS_THAI_FONT_PATH), DeviceRgb.RED);
+                <String>("tha"), JavaUtil.ArraysAsList<String>(NOTO_SANS_THAI_FONT_PATH), DeviceRgb.RED);
             bool javaTest = new CompareTool().CompareByContent(resultPdfPath, expectedPdfPathJava, GetTargetDirectory(
                 ), "diff_") == null;
             bool dotNetTest = new CompareTool().CompareByContent(resultPdfPath, expectedPdfPathDotNet, GetTargetDirectory

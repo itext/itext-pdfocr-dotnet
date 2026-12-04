@@ -30,14 +30,14 @@ namespace iText.Pdfocr.Onnx.Util {
     public class BatchingTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void WrapWithValidArgs() {
-            IEnumerator<IList<int>> wrapped = Batching.Wrap(JavaUtil.ArraysAsList(1, 2, 3, 4, 5, 6, 7).GetEnumerator()
-                , 2);
+            IEnumerator<IList<int>> wrapped = Batching.Wrap(JavaUtil.ArraysAsList<int>(1, 2, 3, 4, 5, 6, 7).GetEnumerator
+                (), 2);
             NUnit.Framework.Assert.IsTrue(wrapped.MoveNext());
-            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList(1, 2), wrapped.Current);
+            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList<int>(1, 2), wrapped.Current);
             NUnit.Framework.Assert.IsTrue(wrapped.MoveNext());
-            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList(3, 4), wrapped.Current);
+            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList<int>(3, 4), wrapped.Current);
             NUnit.Framework.Assert.IsTrue(wrapped.MoveNext());
-            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList(5, 6), wrapped.Current);
+            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList<int>(5, 6), wrapped.Current);
             NUnit.Framework.Assert.IsTrue(wrapped.MoveNext());
             NUnit.Framework.Assert.AreEqual(JavaCollectionsUtil.SingletonList(7), wrapped.Current);
             NUnit.Framework.Assert.IsFalse(wrapped.MoveNext());
@@ -45,11 +45,11 @@ namespace iText.Pdfocr.Onnx.Util {
 
         [NUnit.Framework.Test]
         public virtual void WrapWithInvalidArgs() {
-            Exception nullPtrException = NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => Batching.Wrap
-                ((IEnumerator<Object>)null, 2).MoveNext());
+            Exception nullPtrException = NUnit.Framework.Assert.Catch<NullReferenceException>(() => Batching.Wrap((IEnumerator
+                <Object>)null, 2).MoveNext());
             NUnit.Framework.Assert.AreEqual(typeof(NullReferenceException), nullPtrException.GetType());
-            Exception illegalArgException = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => Batching.Wrap
-                (JavaCollectionsUtil.EmptyIterator<Object>(), 0).MoveNext());
+            Exception illegalArgException = NUnit.Framework.Assert.Catch<ArgumentException>(() => Batching.Wrap(JavaCollectionsUtil
+                .EmptyIterator<Object>(), 0).MoveNext());
             NUnit.Framework.Assert.AreEqual(typeof(ArgumentException), illegalArgException.GetType());
         }
     }
