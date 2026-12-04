@@ -157,7 +157,9 @@ namespace iText.Pdfocr.Onnx {
 
         private static IList<E> ToList<E>(IEnumerator<E> iterator) {
             IList<E> list = new List<E>();
-            iterator.ForEachRemaining((arg0) => list.Add(arg0));
+            while (iterator.MoveNext()) {
+                list.Add(iterator.Current);
+            }
             return list;
         }
     }

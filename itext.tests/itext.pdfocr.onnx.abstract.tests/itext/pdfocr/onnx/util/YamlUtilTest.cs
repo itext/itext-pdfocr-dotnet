@@ -44,7 +44,7 @@ namespace iText.Pdfocr.Onnx.Util {
                 ))) {
                 yaml = YamlUtil.DeserializeFromStream(@is);
             }
-            NUnit.Framework.Assert.IsInstanceOf<IDictionary>(typeof(IDictionary), yaml);
+            NUnit.Framework.Assert.IsInstanceOf<IDictionary>(yaml);
             IDictionary<Object, Object> root = (IDictionary<Object, Object>)yaml;
             // String
             NUnit.Framework.Assert.AreEqual("Hello, YAML", root.Get("string_plain"));
@@ -83,7 +83,7 @@ namespace iText.Pdfocr.Onnx.Util {
  {
                 // Mapping (inline)
                 Object obj = root.Get("mapping_inline");
-                NUnit.Framework.Assert.IsInstanceOf<IDictionary>(typeof(IDictionary), obj);
+                NUnit.Framework.Assert.IsInstanceOf<IDictionary>(obj);
                 IDictionary<Object, Object> mapping = (IDictionary<Object, Object>)obj;
                 NUnit.Framework.Assert.AreEqual(2, mapping.Count);
                 NUnit.Framework.Assert.AreEqual("Alice", mapping.Get("name"));
@@ -92,7 +92,7 @@ namespace iText.Pdfocr.Onnx.Util {
  {
                 // Mapping (block)
                 Object obj = root.Get("mapping_block");
-                NUnit.Framework.Assert.IsInstanceOf<IDictionary>(typeof(IDictionary), obj);
+                NUnit.Framework.Assert.IsInstanceOf<IDictionary>(obj);
                 IDictionary<Object, Object> mapping = (IDictionary<Object, Object>)obj;
                 NUnit.Framework.Assert.AreEqual(3, mapping.Count);
                 NUnit.Framework.Assert.AreEqual("Bob", mapping.Get("name"));
@@ -212,7 +212,7 @@ namespace iText.Pdfocr.Onnx.Util {
         }
 
         private static void AssertObjectCollectionEquals(ICollection<Object> expected, Object actual) {
-            NUnit.Framework.Assert.IsInstanceOf<ICollection>(typeof(ICollection), actual);
+            NUnit.Framework.Assert.IsInstanceOf<ICollection>(actual);
             NUnit.Framework.Assert.AreEqual(expected.ToArray(), ((ICollection<Object>)actual).ToArray());
         }
     }
