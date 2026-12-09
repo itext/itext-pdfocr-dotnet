@@ -314,7 +314,7 @@ namespace iText.Pdfocr.Tessdata {
             }
         }
 
-        [LogMessage(PdfOcrLogMessageConstant.COULD_NOT_FIND_CORRESPONDING_GLYPH_TO_UNICODE_CHARACTER, Count = 12)]
+        [LogMessage(PdfOcrLogMessageConstant.COULD_NOT_FIND_CORRESPONDING_GLYPH_TO_UNICODE_CHARACTER)]
         [LogMessage(LayoutLogMessageConstant.TYPOGRAPHY_NOT_FOUND_WARNING)]
         [NUnit.Framework.Test]
         public virtual void TestHindiTextWithUrdu() {
@@ -398,7 +398,7 @@ namespace iText.Pdfocr.Tessdata {
             NUnit.Framework.Assert.AreEqual(expected, result);
         }
 
-        [LogMessage(PdfOcrLogMessageConstant.COULD_NOT_FIND_CORRESPONDING_GLYPH_TO_UNICODE_CHARACTER, Count = 6)]
+        [LogMessage(PdfOcrLogMessageConstant.COULD_NOT_FIND_CORRESPONDING_GLYPH_TO_UNICODE_CHARACTER)]
         [NUnit.Framework.Test]
         public virtual void TestGeorgianActualTextWithDefaultFont() {
             String testName = "testGeorgianActualTextWithDefaultFont";
@@ -431,7 +431,7 @@ namespace iText.Pdfocr.Tessdata {
                 <String>("ben"), FREE_SANS_FONT_PATH));
         }
 
-        [LogMessage(PdfOcrLogMessageConstant.COULD_NOT_FIND_CORRESPONDING_GLYPH_TO_UNICODE_CHARACTER, Count = 8)]
+        [LogMessage(PdfOcrLogMessageConstant.COULD_NOT_FIND_CORRESPONDING_GLYPH_TO_UNICODE_CHARACTER, Count = 2)]
         [NUnit.Framework.Test]
         public virtual void TestBengaliActualTextWithDefaultFont() {
             String testName = "testBengaliActualTextWithDefaultFont";
@@ -449,7 +449,7 @@ namespace iText.Pdfocr.Tessdata {
             NUnit.Framework.Assert.AreEqual(expected, resultWithActualText);
         }
 
-        [LogMessage(PdfOcrLogMessageConstant.COULD_NOT_FIND_CORRESPONDING_GLYPH_TO_UNICODE_CHARACTER, Count = 6)]
+        [LogMessage(PdfOcrLogMessageConstant.COULD_NOT_FIND_CORRESPONDING_GLYPH_TO_UNICODE_CHARACTER, Count = 3)]
         [NUnit.Framework.Test]
         public virtual void TestChinese() {
             String imgPath = TEST_IMAGES_DIRECTORY + "chinese_01.jpg";

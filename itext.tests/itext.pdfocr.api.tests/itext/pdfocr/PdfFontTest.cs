@@ -131,8 +131,8 @@ namespace iText.Pdfocr {
             NUnit.Framework.Assert.IsTrue(font.IsEmbedded());
         }
 
-        [LogMessage(PdfOcrLogMessageConstant.COULD_NOT_FIND_CORRESPONDING_GLYPH_TO_UNICODE_CHARACTER, Count = 7)]
-        [LogMessage(LayoutLogMessageConstant.TYPOGRAPHY_NOT_FOUND_WARNING, Count = 1)]
+        [LogMessage(PdfOcrLogMessageConstant.COULD_NOT_FIND_CORRESPONDING_GLYPH_TO_UNICODE_CHARACTER)]
+        [LogMessage(LayoutLogMessageConstant.TYPOGRAPHY_NOT_FOUND_WARNING)]
         [NUnit.Framework.Test]
         public virtual void TestThaiImageWithNotDefGlyphs() {
             String testName = "testThaiImageWithNotDefGlyphs";
