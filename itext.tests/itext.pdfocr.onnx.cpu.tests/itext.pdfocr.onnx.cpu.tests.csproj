@@ -25,8 +25,8 @@
 
     <ItemGroup>
         <!-- OpenCvSharp4.official.runtime.linux-x64 can't be used, see comment in DEVSIX-9744 for more information -->
-        <PackageReference Include="Sdcb.OpenCvSharp4.mini.runtime.linux-x64" Version="4.11.0.35" />
-        <PackageReference Include="OpenCvSharp4.runtime.osx_arm64" Version="4.8.1-rc" />
+        <PackageReference Include="Sdcb.OpenCvSharp4.mini.runtime.linux-x64" Version="4.13.0.45" />
+        <PackageReference Include="OpenCvSharp4.runtime.osx_arm64" Version="4.8.1" />
     </ItemGroup>
     <ItemGroup>
         <ProjectReference Include="..\..\itext\itext.pdfocr.onnx.cpu\itext.pdfocr.onnx.cpu.csproj" />

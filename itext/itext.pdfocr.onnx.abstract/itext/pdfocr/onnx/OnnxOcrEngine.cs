@@ -35,6 +35,7 @@ using iText.Pdfocr.Onnx.Detection;
 using iText.Pdfocr.Onnx.Exceptions;
 using iText.Pdfocr.Onnx.Orientation;
 using iText.Pdfocr.Onnx.Recognition;
+using iText.Pdfocr.Onnx.Util;
 using iText.Pdfocr.Util;
 
 namespace iText.Pdfocr.Onnx {
@@ -318,7 +319,7 @@ namespace iText.Pdfocr.Onnx {
                 }
                 else {
                     IronSoftware.Drawing.AnyBitmap image = IronSoftware.Drawing.AnyBitmap.FromStream(input);
-                    if (image == null) {
+                    if (image == null || BufferedImageUtil.GetWidth(image) <= 0) {
                         throw new PdfOcrInputException(PdfOcrOnnxExceptionMessageConstant.FAILED_TO_READ_IMAGE);
                     }
                     return JavaCollectionsUtil.SingletonList(image);

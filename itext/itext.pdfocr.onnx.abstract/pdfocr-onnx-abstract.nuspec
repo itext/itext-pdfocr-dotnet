@@ -20,22 +20,22 @@
             <group targetFramework="net461">
                 <dependency id="itext.pdfocr.api" version="5.0.3-SNAPSHOT" />
                 <dependency id="Microsoft.ML.OnnxRuntime.Managed" version="1.32.0" />
-                <dependency id="OpenCvSharp4" version="4.13.0.20260302" />
-                <dependency id="OpenCvSharp4.runtime.win" version="4.13.0.20260302" />
-                <dependency id="OpenCvSharp4.runtime.linux-arm" version="4.13.0.20260302" />
-                <dependency id="SkiaSharp" version="3.119.0" />
-                <dependency id="SkiaSharp.NativeAssets.Linux.NoDependencies" version="3.119.0" />
-                <dependency id="YamlDotNet" version="16.3.0" />
+                <dependency id="OpenCvSharp4" version="4.14.0.20261127" />
+                <dependency id="OpenCvSharp4.runtime.win" version="4.14.0.20261127" />
+                <dependency id="OpenCvSharp4.runtime.linux-arm" version="4.14.0.20261127" />
+                <dependency id="SkiaSharp" version="3.119.4" />
+                <dependency id="SkiaSharp.NativeAssets.Linux.NoDependencies" version="3.119.4" />
+                <dependency id="YamlDotNet" version="18.1.1" />
             </group>
             <group targetFramework="netstandard2.0">
                 <dependency id="itext.pdfocr.api" version="5.0.3-SNAPSHOT" />
                 <dependency id="Microsoft.ML.OnnxRuntime.Managed" version="1.32.0" />
-                <dependency id="OpenCvSharp4" version="4.13.0.20260302" />
-                <dependency id="OpenCvSharp4.runtime.win" version="4.13.0.20260302" />
-                <dependency id="OpenCvSharp4.runtime.linux-arm" version="4.13.0.20260302" />
-                <dependency id="SkiaSharp" version="3.119.0" />
-                <dependency id="SkiaSharp.NativeAssets.Linux.NoDependencies" version="3.119.0" />
-                <dependency id="YamlDotNet" version="16.3.0" />
+                <dependency id="OpenCvSharp4" version="4.14.0.20261127" />
+                <dependency id="OpenCvSharp4.runtime.win" version="4.14.0.20261127" />
+                <dependency id="OpenCvSharp4.runtime.linux-arm" version="4.14.0.20261127" />
+                <dependency id="SkiaSharp" version="3.119.4" />
+                <dependency id="SkiaSharp.NativeAssets.Linux.NoDependencies" version="3.119.4" />
+                <dependency id="YamlDotNet" version="18.1.1" />
             </group>
         </dependencies>
     </metadata>

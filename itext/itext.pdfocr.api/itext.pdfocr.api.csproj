@@ -4,7 +4,11 @@
     <AssemblyName>itext.pdfocr.api</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="IronSoftware.System.Drawing" Version="2025.6.2" />
+    <PackageReference Include="IronSoftware.System.Drawing" Version="2026.11.5" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net461'">
+    <!-- IronSoftware.Drawing.Common references System.Memory 4.0.1.2 (package 4.5.5), but 4.5.4 is resolved otherwise -->
+    <PackageReference Include="System.Memory" Version="4.5.5" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="itext" Version="9.9.0-SNAPSHOT" Condition="!Exists('..\..\..\itextcore\itext\itext.layout\itext.layout.csproj')" />

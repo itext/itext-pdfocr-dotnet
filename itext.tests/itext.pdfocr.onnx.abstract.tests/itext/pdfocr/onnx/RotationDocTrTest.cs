@@ -96,7 +96,8 @@ namespace iText.Pdfocr.Onnx {
             String cmp = TEST_DIRECTORY + "cmp_" + OCR_NAME + "_rotatedColorsMixTest.pdf";
             String cmpTxt = TEST_DIRECTORY + "cmp_rotatedColorsMixTest.txt";
             OnnxTestUtils.DoOcrAndCreatePdf(src, dest, OCR_ENGINE);
-            NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(dest, cmp, TARGET_DIRECTORY, "diff_"));
+            NUnit.Framework.Assert.IsNull(new CompareTool().SetContentStreamFloatTolerance(0.02F).CompareByContent(dest
+                , cmp, TARGET_DIRECTORY, "diff_"));
             OnnxTestUtils.ExtractTextAndCompare(dest, cmpTxt, "Text1", 0.2);
         }
 

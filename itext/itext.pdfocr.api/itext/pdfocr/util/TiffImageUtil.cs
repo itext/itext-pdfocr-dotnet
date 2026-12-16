@@ -52,7 +52,7 @@ namespace iText.Pdfocr.Util {
         public static IList<IronSoftware.Drawing.AnyBitmap> GetAllImages(FileInfo inputFile) {
             try {
                 IronSoftware.Drawing.AnyBitmap originalImage = IronSoftware.Drawing.AnyBitmap.FromFile(inputFile.FullName);
-                return (List<IronSoftware.Drawing.AnyBitmap>)originalImage.GetAllFrames;
+                return new List<IronSoftware.Drawing.AnyBitmap>(originalImage.GetAllFrames);
             } catch (Exception e) {
                 LOGGER.LogError(MessageFormatUtil.Format(
                     PdfOcrLogMessageConstant.CANNOT_RETRIEVE_PAGES_FROM_IMAGE, inputFile.FullName, e.Message));
@@ -72,7 +72,7 @@ namespace iText.Pdfocr.Util {
             try {
                 IronSoftware.Drawing.AnyBitmap originalImage = IronSoftware.Drawing.AnyBitmap.FromStream(inputImage);
                 inputImage.Reset();
-                return (List<IronSoftware.Drawing.AnyBitmap>)originalImage.GetAllFrames;
+                return new List<IronSoftware.Drawing.AnyBitmap>(originalImage.GetAllFrames);
             } catch (Exception e) {
                 LOGGER.LogError(MessageFormatUtil.Format(
                     PdfOcrLogMessageConstant.CANNOT_RETRIEVE_PAGES_FROM_IMAGE_STREAM, e.Message));

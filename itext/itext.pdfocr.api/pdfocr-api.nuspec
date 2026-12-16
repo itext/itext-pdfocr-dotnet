@@ -19,11 +19,12 @@
         <dependencies>
             <group targetFramework="net461">
                 <dependency id="itext" version="9.9.0-SNAPSHOT" />
-                <dependency id="IronSoftware.System.Drawing" version="2025.6.2" />
+                <dependency id="IronSoftware.System.Drawing" version="2026.11.5" />
+                <dependency id="System.Memory" version="4.5.5" />
             </group>
             <group targetFramework="netstandard2.0">
                 <dependency id="itext" version="9.9.0-SNAPSHOT" />
-                <dependency id="IronSoftware.System.Drawing" version="2025.6.2" />
+                <dependency id="IronSoftware.System.Drawing" version="2026.11.5" />
             </group>
         </dependencies>
     </metadata>
