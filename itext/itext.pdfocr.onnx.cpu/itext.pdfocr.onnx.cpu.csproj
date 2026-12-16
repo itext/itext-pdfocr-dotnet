@@ -4,7 +4,7 @@
     <AssemblyName>itext.pdfocr.onnx.cpu</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.22.1" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.32.0" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\itext.pdfocr.onnx.abstract\itext.pdfocr.onnx.abstract.csproj" />

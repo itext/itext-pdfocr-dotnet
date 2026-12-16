@@ -24,7 +24,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.22.1" />
+        <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.32.0" />
         <!-- OpenCvSharp4.official.runtime.linux-x64 can't be used, see comment in DEVSIX-9744 for more information -->
         <PackageReference Include="Sdcb.OpenCvSharp4.mini.runtime.linux-x64" Version="4.11.0.35" />
         <PackageReference Include="OpenCvSharp4.runtime.osx_arm64" Version="4.8.1-rc" />
