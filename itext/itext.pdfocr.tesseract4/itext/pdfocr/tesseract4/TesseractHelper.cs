@@ -28,6 +28,8 @@ using System.Security;
 using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.Extensions.Logging;
+using Org.Jsoup.Nodes;
+using Org.Jsoup.Select;
 using iText.Commons;
 using iText.Commons.Internal.Runtime;
 using iText.Commons.Utils;
@@ -35,8 +37,6 @@ using iText.Kernel.Geom;
 using iText.Pdfocr;
 using iText.Pdfocr.Tesseract4.Exceptions;
 using iText.Pdfocr.Tesseract4.Logs;
-using iText.StyledXmlParser.Jsoup.Nodes;
-using iText.StyledXmlParser.Jsoup.Select;
 
 namespace iText.Pdfocr.Tesseract4 {
     /// <summary>Helper class.</summary>
@@ -134,8 +134,7 @@ namespace iText.Pdfocr.Tesseract4 {
         internal static IDictionary<int, IList<TextInfo>> ParseHocrFile(IList<FileInfo> inputFiles, IList<FileInfo
             > txtInputFiles, Tesseract4OcrEngineProperties tesseract4OcrEngineProperties) {
             IDictionary<int, IList<TextInfo>> imageData = new LinkedDictionary<int, IList<TextInfo>>();
-            IDictionary<String, iText.StyledXmlParser.Jsoup.Nodes.Node> unparsedBBoxes = new LinkedDictionary<String, 
-                iText.StyledXmlParser.Jsoup.Nodes.Node>();
+            IDictionary<String, Node> unparsedBBoxes = new LinkedDictionary<String, Node>();
             for (int inputFileIdx = 0; inputFileIdx < inputFiles.Count; inputFileIdx++) {
                 FileInfo inputFile = inputFiles[inputFileIdx];
                 IList<String> txt = null;
@@ -145,10 +144,10 @@ namespace iText.Pdfocr.Tesseract4 {
                 }
                 if (inputFile != null && File.Exists(System.IO.Path.Combine(inputFile.FullName))) {
                     FileStream fileInputStream = new FileStream(inputFile.FullName, FileMode.Open, FileAccess.Read);
-                    Document doc = iText.StyledXmlParser.Jsoup.Jsoup.Parse(fileInputStream, System.Text.Encoding.UTF8.Name(), 
-                        inputFile.FullName);
+                    Document doc = Org.Jsoup.Jsoup.Parse(fileInputStream, (String)System.Text.Encoding.UTF8.Name(), inputFile.
+                        FullName);
                     Elements pages = doc.GetElementsByClass(OCR_PAGE);
-                    foreach (iText.StyledXmlParser.Jsoup.Nodes.Element page in pages) {
+                    foreach (Org.Jsoup.Nodes.Element page in pages) {
                         String[] pageNum = iText.Commons.Utils.StringUtil.Split(page.Id(), PAGE_PREFIX_PATTERN);
                         int pageNumber = Convert.ToInt32(pageNum[pageNum.Length - 1], System.Globalization.CultureInfo.InvariantCulture
                             );
@@ -163,7 +162,7 @@ namespace iText.Pdfocr.Tesseract4 {
                     fileInputStream.Dispose();
                 }
             }
-            foreach (iText.StyledXmlParser.Jsoup.Nodes.Node node in unparsedBBoxes.Values) {
+            foreach (Node node in unparsedBBoxes.Values) {
                 LOGGER.LogWarning(MessageFormatUtil.Format(Tesseract4LogMessageConstant.CANNOT_PARSE_NODE_BBOX, node.ToString
                     ()));
             }
@@ -173,12 +172,11 @@ namespace iText.Pdfocr.Tesseract4 {
 
 //\cond DO_NOT_DOCUMENT
         /// <summary>Get and align (if needed) bbox of the element.</summary>
-        internal static Rectangle GetAlignedBBox(iText.StyledXmlParser.Jsoup.Nodes.Element @object, TextPositioning
-             textPositioning, Rectangle pageBbox, IDictionary<String, iText.StyledXmlParser.Jsoup.Nodes.Node> unparsedBBoxes
-            ) {
+        internal static Rectangle GetAlignedBBox(Org.Jsoup.Nodes.Element @object, TextPositioning textPositioning, 
+            Rectangle pageBbox, IDictionary<String, Node> unparsedBBoxes) {
             Rectangle box = ParseBBox(@object, pageBbox, unparsedBBoxes);
             if (TextPositioning.BY_WORDS_AND_LINES == textPositioning || TextPositioning.BY_WORDS == textPositioning) {
-                iText.StyledXmlParser.Jsoup.Nodes.Node line = @object.Parent();
+                Node line = ((Org.Jsoup.Nodes.Element)@object.Parent());
                 Rectangle lineBbox = ParseBBox(line, pageBbox, unparsedBBoxes);
                 if (TextPositioning.BY_WORDS_AND_LINES == textPositioning) {
                     box.SetBbox(box.GetLeft(), lineBbox.GetBottom(), box.GetRight(), lineBbox.GetTop());
@@ -195,8 +193,8 @@ namespace iText.Pdfocr.Tesseract4 {
         /// <param name="pageBBox">element containing parent page bbox</param>
         /// <param name="unparsedBBoxes">list of element ids with bboxes which could not be parsed</param>
         /// <returns>parsed bbox</returns>
-        internal static Rectangle ParseBBox(iText.StyledXmlParser.Jsoup.Nodes.Node node, Rectangle pageBBox, IDictionary
-            <String, iText.StyledXmlParser.Jsoup.Nodes.Node> unparsedBBoxes) {
+        internal static Rectangle ParseBBox(Node node, Rectangle pageBBox, IDictionary<String, Node> unparsedBBoxes
+            ) {
             IList<float> bbox = new List<float>();
             Matcher bboxMatcher = iText.Commons.Utils.Matcher.Match(BBOX_PATTERN, node.Attr(TITLE));
             if (bboxMatcher.Matches()) {
@@ -238,7 +236,7 @@ namespace iText.Pdfocr.Tesseract4 {
         /// <see cref="iText.Pdfocr.TextOrientation"/>
         /// of the line if present, otherwise HORIZONTAL
         /// </returns>
-        private static TextOrientation ExtractTextOrientation(iText.StyledXmlParser.Jsoup.Nodes.Node line) {
+        private static TextOrientation ExtractTextOrientation(Node line) {
             String title = line.Attr(TITLE);
             Matcher matcher = iText.Commons.Utils.Matcher.Match(TEXTANGLE_PATTERN, title);
             if (!matcher.Find()) {
@@ -271,15 +269,14 @@ namespace iText.Pdfocr.Tesseract4 {
         /// Sometimes hOCR file contains broke character bboxes which are equal to page bbox.
         /// This method attempts to detect and fix them.
         /// </remarks>
-        internal static void DetectAndFixBrokenBBoxes(iText.StyledXmlParser.Jsoup.Nodes.Element @object, Rectangle
-             bbox, Rectangle lineBbox, Rectangle pageBbox, IDictionary<String, iText.StyledXmlParser.Jsoup.Nodes.Node
-            > unparsedBBoxes) {
+        internal static void DetectAndFixBrokenBBoxes(Org.Jsoup.Nodes.Element @object, Rectangle bbox, Rectangle lineBbox
+            , Rectangle pageBbox, IDictionary<String, Node> unparsedBBoxes) {
             if (bbox.GetLeft() < lineBbox.GetLeft() || bbox.GetLeft() > lineBbox.GetRight()) {
                 if (@object.PreviousElementSibling() == null) {
                     bbox.SetX(lineBbox.GetLeft());
                 }
                 else {
-                    iText.StyledXmlParser.Jsoup.Nodes.Element sibling = @object.PreviousElementSibling();
+                    Org.Jsoup.Nodes.Element sibling = @object.PreviousElementSibling();
                     Rectangle siblingBBox = ParseBBox(sibling, pageBbox, unparsedBBoxes);
                     bbox.SetX(siblingBBox.GetRight());
                 }
@@ -289,7 +286,7 @@ namespace iText.Pdfocr.Tesseract4 {
                     bbox.SetBbox(bbox.GetLeft(), bbox.GetBottom(), lineBbox.GetRight(), bbox.GetTop());
                 }
                 else {
-                    iText.StyledXmlParser.Jsoup.Nodes.Element sibling = @object.NextElementSibling();
+                    Org.Jsoup.Nodes.Element sibling = @object.NextElementSibling();
                     Rectangle siblingBBox = ParseBBox(sibling, pageBbox, unparsedBBoxes);
                     bbox.SetBbox(bbox.GetLeft(), bbox.GetBottom(), siblingBBox.GetLeft(), bbox.GetTop());
                 }
@@ -398,9 +395,8 @@ namespace iText.Pdfocr.Tesseract4 {
 //\endcond
 
         /// <summary>Gets list of text infos from hocr page.</summary>
-        private static IList<TextInfo> GetTextData(iText.StyledXmlParser.Jsoup.Nodes.Element page, Tesseract4OcrEngineProperties
-             tesseract4OcrEngineProperties, IList<String> txt, IDictionary<String, iText.StyledXmlParser.Jsoup.Nodes.Node
-            > unparsedBBoxes) {
+        private static IList<TextInfo> GetTextData(Org.Jsoup.Nodes.Element page, Tesseract4OcrEngineProperties tesseract4OcrEngineProperties
+            , IList<String> txt, IDictionary<String, Node> unparsedBBoxes) {
             Rectangle pageBbox = ParseBBox(page, null, unparsedBBoxes);
             IList<String> searchedClasses = JavaUtil.ArraysAsList<String>(OCR_LINE, OCR_CAPTION);
             Elements objects = new Elements();
@@ -414,11 +410,11 @@ namespace iText.Pdfocr.Tesseract4 {
         }
 
         /// <summary>Gets list of text infos from elements within hocr page.</summary>
-        private static IList<TextInfo> GetTextData(IList<iText.StyledXmlParser.Jsoup.Nodes.Element> pageObjects, Tesseract4OcrEngineProperties
-             tesseract4OcrEngineProperties, IList<String> txt, Rectangle pageBbox, IDictionary<String, iText.StyledXmlParser.Jsoup.Nodes.Node
-            > unparsedBBoxes) {
+        private static IList<TextInfo> GetTextData(IList<Org.Jsoup.Nodes.Element> pageObjects, Tesseract4OcrEngineProperties
+             tesseract4OcrEngineProperties, IList<String> txt, Rectangle pageBbox, IDictionary<String, Node> unparsedBBoxes
+            ) {
             IList<TextInfo> textData = new List<TextInfo>();
-            foreach (iText.StyledXmlParser.Jsoup.Nodes.Element lineOrCaption in pageObjects) {
+            foreach (Org.Jsoup.Nodes.Element lineOrCaption in pageObjects) {
                 if (!String.IsNullOrEmpty(lineOrCaption.Text()) && IsElementConfident(lineOrCaption, tesseract4OcrEngineProperties
                     .GetMinimalConfidenceLevel())) {
                     String hocrLineInTxt = FindHocrLineInTxt(lineOrCaption, txt);
@@ -444,17 +440,16 @@ namespace iText.Pdfocr.Tesseract4 {
         /// minimalConfidenceLevel property of
         /// <see cref="Tesseract4OcrEngineProperties"/>.
         /// </summary>
-        private static bool IsElementConfident(iText.StyledXmlParser.Jsoup.Nodes.Element lineOrCaption, int minimalConfidenceLevel
-            ) {
+        private static bool IsElementConfident(Org.Jsoup.Nodes.Element lineOrCaption, int minimalConfidenceLevel) {
             if (minimalConfidenceLevel == 0) {
                 return true;
             }
             else {
                 int wconfTotal = 0;
                 int wconfCount = 0;
-                foreach (iText.StyledXmlParser.Jsoup.Nodes.Node node in lineOrCaption.ChildNodes()) {
-                    if (node is iText.StyledXmlParser.Jsoup.Nodes.Element) {
-                        String title = ((iText.StyledXmlParser.Jsoup.Nodes.Element)node).Attr(TITLE);
+                foreach (Node node in lineOrCaption.ChildNodes()) {
+                    if (node is Org.Jsoup.Nodes.Element) {
+                        String title = ((Org.Jsoup.Nodes.Element)node).Attr(TITLE);
                         Matcher matcher = iText.Commons.Utils.Matcher.Match(WCONF_PATTERN, title);
                         if (matcher.Matches()) {
                             String wconf = null;
@@ -482,13 +477,12 @@ namespace iText.Pdfocr.Tesseract4 {
         }
 
         /// <summary>Gets list of words represented by text infos from hocr line.</summary>
-        private static IList<TextInfo> GetTextDataForWords(iText.StyledXmlParser.Jsoup.Nodes.Element lineOrCaption
-            , String txtLine, TextPositioning textPositioning, Rectangle pageBbox, IDictionary<String, iText.StyledXmlParser.Jsoup.Nodes.Node
-            > unparsedBBoxes) {
+        private static IList<TextInfo> GetTextDataForWords(Org.Jsoup.Nodes.Element lineOrCaption, String txtLine, 
+            TextPositioning textPositioning, Rectangle pageBbox, IDictionary<String, Node> unparsedBBoxes) {
             IList<TextInfo> textData = new List<TextInfo>();
             TextOrientation textOrientation = ExtractTextOrientation(lineOrCaption);
             if (txtLine == null) {
-                foreach (iText.StyledXmlParser.Jsoup.Nodes.Element word in lineOrCaption.GetElementsByClass(OCRX_WORD)) {
+                foreach (Org.Jsoup.Nodes.Element word in lineOrCaption.GetElementsByClass(OCRX_WORD)) {
                     Rectangle bboxRect = GetAlignedBBox(word, textPositioning, pageBbox, unparsedBBoxes);
                     AddToTextData(textData, word.Text(), bboxRect, textOrientation);
                 }
@@ -498,7 +492,7 @@ namespace iText.Pdfocr.Tesseract4 {
                 String txtLine1 = iText.Commons.Utils.StringUtil.ReplaceAll(txtLine, NEW_LINE_PATTERN, "");
                 String txtLine2 = iText.Commons.Utils.StringUtil.ReplaceAll(txtLine1, SPACE_PATTERN, " ");
                 String[] lineItems = iText.Commons.Utils.StringUtil.Split(txtLine2, " ");
-                foreach (iText.StyledXmlParser.Jsoup.Nodes.Element word in lineOrCaption.GetElementsByClass(OCRX_WORD)) {
+                foreach (Org.Jsoup.Nodes.Element word in lineOrCaption.GetElementsByClass(OCRX_WORD)) {
                     Rectangle bboxRect = GetAlignedBBox(word, textPositioning, pageBbox, unparsedBBoxes);
                     textInfos.Add(new TextInfo().SetText(word.Text()).SetTextPoints(new Point[] { new Point(bboxRect.GetLeft()
                         , bboxRect.GetBottom()), new Point(bboxRect.GetLeft(), bboxRect.GetTop()), new Point(bboxRect.GetRight
@@ -515,9 +509,8 @@ namespace iText.Pdfocr.Tesseract4 {
         }
 
         /// <summary>Gets list of lines represented by text infos from hocr line.</summary>
-        private static IList<TextInfo> GetTextDataForLines(iText.StyledXmlParser.Jsoup.Nodes.Element lineOrCaption
-            , String txtLine, Rectangle pageBbox, IDictionary<String, iText.StyledXmlParser.Jsoup.Nodes.Node> unparsedBBoxes
-            ) {
+        private static IList<TextInfo> GetTextDataForLines(Org.Jsoup.Nodes.Element lineOrCaption, String txtLine, 
+            Rectangle pageBbox, IDictionary<String, Node> unparsedBBoxes) {
             IList<TextInfo> textData = new List<TextInfo>();
             Rectangle bboxRect = GetAlignedBBox(lineOrCaption, TextPositioning.BY_LINES, pageBbox, unparsedBBoxes);
             TextOrientation textOrientation = ExtractTextOrientation(lineOrCaption);
@@ -598,7 +591,7 @@ namespace iText.Pdfocr.Tesseract4 {
 
         /// <summary>Attempts to find HOCR line text in provided TXT.</summary>
         /// <returns>text line if found, otherwise null</returns>
-        private static String FindHocrLineInTxt(iText.StyledXmlParser.Jsoup.Nodes.Element line, IList<String> txt) {
+        private static String FindHocrLineInTxt(Org.Jsoup.Nodes.Element line, IList<String> txt) {
             if (txt == null) {
                 return null;
             }

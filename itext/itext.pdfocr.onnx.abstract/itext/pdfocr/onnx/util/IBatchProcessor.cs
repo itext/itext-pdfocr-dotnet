@@ -21,7 +21,6 @@ You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System.Collections.Generic;
-using iText.Commons.Utils;
 
 namespace iText.Pdfocr.Onnx.Util {
     /// <summary>Batch processor mapper interface.</summary>
@@ -31,7 +30,6 @@ namespace iText.Pdfocr.Onnx.Util {
     /// </remarks>
     /// <typeparam name="T">input batch type</typeparam>
     /// <typeparam name="R">output batch type</typeparam>
-    [FunctionalInterfaceAttribute]
     public interface IBatchProcessor<T, R> {
         /// <summary>Processes a batch of input items and produces a corresponding batch of output items.</summary>
         /// <param name="batch">the list of input items to process</param>
