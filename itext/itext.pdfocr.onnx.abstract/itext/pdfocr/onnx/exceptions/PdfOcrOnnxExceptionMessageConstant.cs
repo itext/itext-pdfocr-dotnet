@@ -37,6 +37,8 @@ namespace iText.Pdfocr.Onnx.Exceptions {
 
         public const String FAILED_TO_CLOSE_ONNX_RUNTIME_SESSION = "Failed to close an ONNX Runtime session.";
 
+        public const String FAILED_TO_INIT_ONNX_RUNTIME_ENVIRONMENT = "Failed to init ONNX Runtime environment: {0}.";
+
         public const String FAILED_TO_INIT_ONNX_RUNTIME_SESSION = "Failed to init ONNX Runtime session.";
 
         public const String FAILED_TO_INIT_SESSION_OPTIONS = "Failed to init ONNX Runtime session options.";

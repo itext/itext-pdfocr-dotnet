@@ -51,14 +51,14 @@ namespace iText.Pdfocr.Onnx.Recognition {
             */
             String thaiLookUpString = "¢£¤¥!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~ abcdefghijklmnopqr" + "stuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZกขคฆงจฉชซฌญฎฏฐฑฒณดตถทธนบปผฝพฟภมยรลวศษสหฬอฮฤเแ"
                  + "โใไะาุูิีืึั่้๊๋็์ำํฺฯๆ0123456789๑๒๓๔๕๖๗๘๙";
-            IList<String> list = new List<String>();
+            IList<String> thaiLookUpList = new List<String>();
             for (int i = 0; i < thaiLookUpString.Length; ) {
                 int codePoint = thaiLookUpString.CodePointAt(i);
                 String symbol = new String(iText.IO.Util.TextUtil.ToChars(codePoint));
-                list.Add(symbol);
+                thaiLookUpList.Add(symbol);
                 i += iText.IO.Util.TextUtil.CharCount(codePoint);
             }
-            String[] thaiLookUpTable = list.ToArray(new String[0]);
+            String[] thaiLookUpTable = thaiLookUpList.ToArray(new String[0]);
             // Clearing-up word separators
             for (int i = 0; i < 4; ++i) {
                 thaiLookUpTable[i] = "";

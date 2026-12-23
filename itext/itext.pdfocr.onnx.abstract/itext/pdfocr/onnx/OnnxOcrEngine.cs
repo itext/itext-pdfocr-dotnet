@@ -52,6 +52,10 @@ namespace iText.Pdfocr.Onnx {
     /// instance shall be closed after all usages to avoid native allocations leak.
     /// </remarks>
     public class OnnxOcrEngine : IOcrEngine, IDisposable, IProductAware {
+        /// <summary>The logger.</summary>
+        private static readonly ILogger LOGGER = ITextLogManager.GetLogger(typeof(iText.Pdfocr.Onnx.OnnxOcrEngine)
+            );
+
         /// <summary>Text detector.</summary>
         /// <remarks>Text detector. For an input image it outputs a list of text boxes.</remarks>
         private readonly IDetectionPredictor detectionPredictor;
@@ -70,10 +74,6 @@ namespace iText.Pdfocr.Onnx {
 
         /// <summary>Set of properties.</summary>
         private readonly OnnxEngineProperties properties;
-
-        /// <summary>The logger.</summary>
-        private static readonly ILogger LOGGER = ITextLogManager.GetLogger(typeof(iText.Pdfocr.Onnx.OnnxOcrEngine)
-            );
 
         /// <summary>Create a new OCR engine with the provided predictors.</summary>
         /// <param name="detectionPredictor">text detector. For an input image it outputs a list of text boxes</param>

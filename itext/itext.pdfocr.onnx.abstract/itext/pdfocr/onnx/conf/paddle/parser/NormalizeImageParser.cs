@@ -58,11 +58,11 @@ namespace iText.Pdfocr.Onnx.Conf.Paddle.Parser {
         /// <returns>the parsed object</returns>
         internal static NormalizeImage Parse(Object yamlObj, String keyCtx) {
             // Since all fields we need are optional, we also accept null
-            if (yamlObj == null) {
+            if (null == yamlObj) {
                 return new NormalizeImage(DEFAULT_MEAN, DEFAULT_STD);
             }
             IDictionary<Object, Object> root = YamlUtil.ObjToMapping(yamlObj);
-            if (root == null) {
+            if (null == root) {
                 throw ConfigParserException.UnexpectedValueForKey(keyCtx);
             }
             return new NormalizeImage(ParserUtil.GetOrDefault(root, keyCtx, MEAN_KEY, DEFAULT_MEAN), ParserUtil.GetOrDefault

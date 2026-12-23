@@ -40,9 +40,11 @@ namespace iText.Pdfocr.Onnx {
     /// </remarks>
     public class DefaultOrtSessionOptionsCreator : IOrtSessionOptionsCreator {
         public virtual SessionOptions Create() {
+            // SessionOptions creates ONNX Runtime environment implicitly, so OrtEnvironmentProvider is used before.
+            OrtEnv environment = OrtEnvironmentProvider.GetEnvironment();
             SessionOptions ortOptions = new SessionOptions();
             try {
-                if (OrtEnv.Instance().GetAvailableProviders().Contains("CUDAExecutionProvider")) {
+                if (environment.GetAvailableProviders().Contains("CUDAExecutionProvider")) {
                     ortOptions.AppendExecutionProvider_CUDA(0);    
                 }
                 else {

@@ -35,7 +35,7 @@ namespace iText.Pdfocr.Onnx.Actions.Events {
 
         private readonly String eventType;
 
-        /// <summary>Creates an event associated with a general identifier and additional meta data.</summary>
+        /// <summary>Creates an event associated with a general identifier and additional metadata.</summary>
         /// <param name="sequenceId">is an identifier associated with the event</param>
         /// <param name="metaInfo">is an additional meta info</param>
         /// <param name="eventType">is a string description of the event</param>

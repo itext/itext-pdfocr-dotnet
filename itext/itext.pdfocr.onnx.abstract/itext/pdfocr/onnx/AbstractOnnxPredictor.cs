@@ -62,9 +62,10 @@ namespace iText.Pdfocr.Onnx {
 
         static AbstractOnnxPredictor() {
             try {
-                // OnnxRuntime initialization is called under the hood.
-                new SessionOptions().Close();
-            }
+                // ONNX Runtime environment is created with telemetry settings applied, before any other
+                // ONNX Runtime object creates it implicitly.
+                OrtEnvironmentProvider.GetEnvironment();
+            } 
             catch (Exception e) {
                 DependencyLoadChecker.ProcessException(e);
                 throw;
