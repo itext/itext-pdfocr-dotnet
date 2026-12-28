@@ -1,6 +1,6 @@
 /*
 This file is part of the iText (R) project.
-Copyright (c) 1998-2026 Apryse Group NV
+Copyright (c) 1998-2027 Apryse Group NV
 Authors: Apryse Software.
 
 This program is offered under a commercial and under the AGPL license.
@@ -38,7 +38,7 @@ namespace iText.Pdfocr.Onnx.Actions.Data {
 
         private const int PDF_OCR_COPYRIGHT_SINCE = 2000;
 
-        private const int PDF_OCR_COPYRIGHT_TO = 2026;
+        private const int PDF_OCR_COPYRIGHT_TO = 2027;
 
         private static readonly ProductData PDF_OCR_ONNX_PRODUCT_DATA = new ProductData(PDF_OCR_ONNX_PUBLIC_PRODUCT_NAME
             , PDF_OCR_ONNX_PRODUCT_NAME, PDF_OCR_VERSION, PDF_OCR_COPYRIGHT_SINCE, PDF_OCR_COPYRIGHT_TO);
