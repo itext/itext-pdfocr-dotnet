@@ -10,7 +10,7 @@
     <PackageReference Include="OpenCvSharp4.runtime.linux-arm" Version="4.14.0.20261127" />
     <PackageReference Include="SkiaSharp" Version="3.119.4" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="3.119.4" />
-    <PackageReference Include="YamlDotNet" Version="18.1.1" />
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\itext.pdfocr.api\itext.pdfocr.api.csproj" />
